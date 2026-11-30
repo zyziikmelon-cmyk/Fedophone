@@ -1,0 +1,54 @@
+--- a/main.js
++++ b/main.js
+@@ -55,24 +55,35 @@
+   const k = siteKey(u); if (!k) return pass();
+   const type = MIME[k.split('.').pop()] || 'application/octet-stream';
+   const own = path.join(app.getPath('userData'), 'sitecache', k), shipped = path.join(__dirname, 'site', k);
+-  const local = fs.existsSync(own) ? own : fs.existsSync(shipped) ? shipped : null;
+-  const refresh = () => { if (siteRefreshed.has(k)) return; siteRefreshed.add(k); siteFetch(req.url, 45000).then(r => { if (r.ok) siteSave(k, r.b); else siteRefreshed.delete(k); }, () => siteRefreshed.delete(k)); };
+-  const serveLocal = () => { try { return new Response(fs.readFileSync(local), { status: 200, headers: { 'content-type': type, 'cache-control': 'no-store' } }); } catch (e) { return pass(); } };
+-  // The page itself is fetched fresh first (short wait, cache as a fast fallback) so an update shows right away instead of one launch later.
+-  // Other files (fonts, css, images) stay cache-first for an instant start and only refresh in the background.
+-  const isDoc = k === 'index.html' || k.endsWith('.html');
+-  if (local && isDoc) {
+-    // slow line (Cloudflare is throttled in Russia): show the saved copy now, keep downloading, then tell the page an update is ready
+-    const late = () => { if (siteRefreshed.has(k)) return; siteRefreshed.add(k); const old = (() => { try { return fs.readFileSync(local); } catch (e) { return null; } })();
+-      siteFetch(req.url, 180000).then(r => { if (r.ok && r.b.includes('</html>') && !(old && old.equals(r.b))) { siteSave(k, r.b); try { win && win.webContents.executeJavaScript('window.fedoSiteUpdated&&window.fedoSiteUpdated()').catch(() => {}); } catch (e) {} } else siteRefreshed.delete(k); }, () => siteRefreshed.delete(k)); };
+-    return siteFetch(req.url, 9000).then(r => {
+-      if (r.ok && r.b.length && r.b.includes('</html>')) { siteSave(k, r.b); siteRefreshed.add(k); return new Response(r.b, { status: 200, headers: { 'content-type': type, 'cache-control': 'no-store' } }); }
+-      late(); return serveLocal();
+-    }, () => { late(); return serveLocal(); });
++  let local;
++  for (const candidate of [own, shipped]) {
++    try {
++      const bytes = fs.readFileSync(candidate);
++      if (bytes.length && (!k.endsWith('.html') || bytes.includes('</html>'))) {
++        local = bytes;
++        break;
++      }
++    } catch (e) {}
+   }
+   if (local) {
+-    refresh();
+-    return serveLocal();
++    // Serve the cached or bundled document without waiting for the network.
++    // The refreshed copy will be ready on the next launch or manual reload.
++    if (!siteRefreshed.has(k)) {
++      siteRefreshed.add(k);
++      const isDoc = k.endsWith('.html');
++      siteFetch(req.url, isDoc ? 180000 : 45000).then(r => {
++        if (!r.ok || !r.b.length || (isDoc && !r.b.includes('</html>'))) {
++          siteRefreshed.delete(k);
++          return;
++        }
++        if (local.equals(r.b)) return;
++        siteSave(k, r.b);
++        if (isDoc) {
++          try { win && win.webContents.executeJavaScript('window.fedoSiteUpdated&&window.fedoSiteUpdated()').catch(() => {}); } catch (e) {}
++        }
++      }, () => siteRefreshed.delete(k));
++    }
++    return new Response(local, { status: 200, headers: { 'content-type': type, 'cache-control': 'no-store' } });
+   }
+   return siteFetch(req.url, 30000).then(r => { if (r.ok) siteSave(k, r.b); siteRefreshed.add(k); return new Response(r.b, { status: r.status, headers: { 'content-type': type } }); },
+     () => new Response('', { status: 504 }));

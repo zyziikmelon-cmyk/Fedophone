@@ -26,12 +26,18 @@
     "sha256": "ec12c005cacc96d8b56d36e643df64e34bcd94f3629994804d8abe036c3090fd"
   },
   "web": {
-    "version": "97",
+    "version": "98",
     "notes": [
-      "Ускорено обновление сайта и PWA (шрифты больше не перекачиваются при каждом обновлении)",
-      "Исправлено добавление в «Избранное» + быстрое сердечко прямо в списке треков",
-      "Вращающийся 3-цветный фон из обложки играющего трека",
-      "Обновлённый праздничный дизайн новогоднего адвент-календаря"
+      "Проверка обновлений интерфейса в разделе «О приложении». В уведомлении видны номер версии и список изменений.",
+      "Обновлён вид лирики, а в профиле появилась рамка Tidal Arc.",
+      "Можно зайти гостем сразу с экрана входа, даже если сервер аккаунтов не отвечает.",
+      "Исправлены сбои при завершении звонка и загрузке истории чата после обрыва связи."
+    ],
+    "notes_en": [
+      "Check for interface updates in About. The update notification shows the version and release notes.",
+      "Refined the lyrics view and added the Tidal Arc avatar frame.",
+      "Continue as a guest from the sign-in screen, even when the account server is unavailable.",
+      "Fixed call cleanup and chat history loading after a lost connection."
     ]
   }
 }
