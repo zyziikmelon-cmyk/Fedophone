@@ -26,18 +26,18 @@
     "sha256": "ec12c005cacc96d8b56d36e643df64e34bcd94f3629994804d8abe036c3090fd"
   },
   "web": {
-    "version": "98",
+    "version": "99",
     "notes": [
-      "Проверка обновлений интерфейса в разделе «О приложении». В уведомлении видны номер версии и список изменений.",
-      "Обновлён вид лирики, а в профиле появилась рамка Tidal Arc.",
-      "Можно зайти гостем сразу с экрана входа, даже если сервер аккаунтов не отвечает.",
-      "Исправлены сбои при завершении звонка и загрузке истории чата после обрыва связи."
+      "Треки в чарте, поиске и плейлистах занимают меньше места. Полноэкранный Edit лучше читается на телефоне.",
+      "При проблемах с воспроизведением плеер предлагает повторить запуск, ищет совпадающую запись или даёт ссылку на источник.",
+      "Метки дат в чате больше не накладываются. На телефоне форма входа идёт перед недавними комнатами.",
+      "Обновлена анимация Tidal Arc. Названия рамок размещаются под аватарами и переносятся на две строки."
     ],
     "notes_en": [
-      "Check for interface updates in About. The update notification shows the version and release notes.",
-      "Refined the lyrics view and added the Tidal Arc avatar frame.",
-      "Continue as a guest from the sign-in screen, even when the account server is unavailable.",
-      "Fixed call cleanup and chat history loading after a lost connection."
+      "Compact track rows in charts, search and playlists. Full-screen Edit lyrics are easier to read on phones.",
+      "When playback fails, the player can offer a retry, look for a matching recording or link to the source.",
+      "Chat dates no longer overlap. On mobile, the sign-in form comes before recent rooms.",
+      "Reworked the Tidal Arc animation. Frame names appear below avatars and can wrap to two lines."
     ]
   }
 }

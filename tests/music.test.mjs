@@ -337,3 +337,147 @@ test('switching away from YouTube releases the iframe and ignores its late event
   events.onStateChange({data:0});
   assert.equal(ended, 0);
 });
+
+test('YouTube autoplay blocking waits for Play and embedding denial is a separate error', async () => {
+  const calls = [];
+  let events;
+  class Player {
+    constructor(_frame, options) { events = options.events; }
+    setVolume() {}
+    unMute() {}
+    loadVideoById() {}
+    playVideo() { calls.push('play'); }
+    pauseVideo() {}
+  }
+  const YT = {Player};
+  const {facade} = player({YT, window:{YT}});
+  const errors = [];
+  let blocks = 0;
+  facade.onerror = reason => errors.push(reason);
+  facade.onblocked = () => blocks++;
+  facade.load(track('yaaaaaaaaaaa'), 0, false);
+  await turn();
+  events.onReady();
+  await turn();
+  events.onAutoplayBlocked();
+  assert.equal(facade.paused, true);
+  assert.equal(facade.failed, false);
+  assert.equal(blocks, 1);
+  assert.deepEqual(errors, []);
+  await facade.play();
+  assert.deepEqual(calls, ['play']);
+  events.onError({data:150});
+  assert.equal(facade.failed, true);
+  assert.deepEqual(errors, [150]);
+  await facade.play();
+  assert.deepEqual(calls, ['play']);
+});
+
+test('native autoplay rejection keeps the source for a user retry', async () => {
+  const {facade, audio} = player();
+  let blocks = 0;
+  const errors = [];
+  const play = audio.play.bind(audio);
+  audio.play = () => Promise.reject(Object.assign(new Error(), {name:'NotAllowedError'}));
+  facade.onblocked = () => blocks++;
+  facade.onerror = reason => errors.push(reason);
+  facade.load(track('a001'), 0, false);
+  await turn();
+  assert.equal(facade.blocked, true);
+  assert.equal(blocks, 1);
+  assert.deepEqual(errors, []);
+  audio.play = play;
+  await facade.play();
+  assert.equal(facade.blocked, false);
+  assert.deepEqual(audio.played, ['https://local.invalid/a001']);
+});
+
+test('a Yandex preview keeps the preview flag and starts from zero', async () => {
+  const {facade, requests, audio} = player();
+  const updates = [];
+  facade.onsourcechange = () => updates.push(facade.preview);
+  facade.load(track('x1'), 76, false);
+  requests.get('x1').resolve({url:'https://local.invalid/preview',preview:true});
+  await turn();
+  audio.readyState = 1;
+  audio.dispatchEvent(new Event('loadedmetadata'));
+  assert.deepEqual(updates, [true]);
+  assert.equal(facade.currentTime, 0);
+});
+
+const catalogueTrack = (id, overrides = {}) => ({id,ti:'Тихая вода',ar:'Juniper Ensemble',d:200,...overrides});
+
+test('alternative lookup requires matching title, artist, version and duration', async () => {
+  const original = catalogueTrack('yaaaaaaaaaaa');
+  const exact = catalogueTrack('ybbbbbbbbbbb', {ar:'Juniper Ensemble - Topic',d:204});
+  const remaster = catalogueTrack('yccccccccccc', {ti:'Тихая вода (Remaster)'});
+  const cover = catalogueTrack('yddddddddddd', {v:'cover'});
+  const wrongArtist = catalogueTrack('yeeeeeeeeeee', {ar:'Juniper Ensemble Tribute'});
+  const wrongDuration = catalogueTrack('aOther', {d:154});
+  const goodAudio = catalogueTrack('aGood', {d:201});
+  const oldPreview = catalogueTrack('i123', {d:30,full:200});
+  const globals = {
+    Vm:{}, eg:()=>false, Qm:()=>false, Yh:()=>true,
+    Dg: async (query, all) => {
+      assert.equal(query, 'Juniper Ensemble Тихая вода');
+      assert.equal(all, true);
+      return [original, exact, remaster, cover, wrongArtist, exact];
+    },
+    Kh:async () => [wrongDuration, goodAudio],
+  };
+  const alternatives = vm.runInNewContext(code('function musicRecordingName(', 'function xh(')+'; kh',globals);
+  const recovery = {tried:new Set([original.id])};
+  const choices = await alternatives(original, recovery);
+  assert.deepEqual(Array.from(choices, song => song.id), [exact.id, goodAudio.id]);
+  const matches = vm.runInNewContext(code('function musicRecordingName(', 'async function kh(')+'; sameMusicRecording');
+  assert.equal(matches(original, oldPreview), true);
+  recovery.skipYoutube = true;
+  assert.deepEqual(Array.from(await alternatives(original, recovery), song => song.id), [goodAudio.id]);
+});
+
+function recoveryPlayer(search) {
+  const selected = catalogueTrack('yaaaaaaaaaaa');
+  const notices = [];
+  const loads = [];
+  const recovery = {track:selected,tried:new Set()};
+  const a = {
+    _lt:selected, currentTime:28, requestedPaused:true,
+    load(source, position, paused) { this._lt=source; loads.push({source,position,paused}); }
+  };
+  const Vm = {cur:selected,recovery,a};
+  const onError = vm.runInNewContext(code('async function Ag(', 'function showMusicSource(')+'; Ag', {
+    Vm, X:key=>key, xh:(...args)=>notices.push(args), kh:search, _g(){}
+  });
+  return {Vm, selected, recovery, notices, loads, onError};
+}
+
+test('recovery keeps the list selection and play intent and stops at bounded attempts', async () => {
+  const candidates = ['aOne','aTwo','aThree','aFour','aFive'].map(id => catalogueTrack(id));
+  let searches = 0;
+  const {Vm,selected,notices,loads,onError} = recoveryPlayer(async () => {
+    searches++;
+    return candidates.slice();
+  });
+  await onError(101);
+  for(let attempt=0;attempt<candidates.length;attempt++)await onError('media');
+  assert.equal(searches, 1);
+  assert.equal(Vm.cur, selected);
+  assert.deepEqual(loads, candidates.slice(0,4).map(source => ({source,position:28,paused:true})));
+  assert.equal(notices.at(-1)[1], 'next');
+  assert.equal(notices.at(-1)[2], selected.id);
+});
+
+test('late or repeated alternative lookups cannot replace a later selection', async () => {
+  const pending = deferred();
+  let searches = 0;
+  const {Vm,loads,onError} = recoveryPlayer(() => { searches++; return pending.promise; });
+  const original = onError(150);
+  await onError(150);
+  Vm.cur = catalogueTrack('aNew');
+  Vm.recovery = {track:Vm.cur,tried:new Set()};
+  Vm.a._lt = Vm.cur;
+  pending.resolve([catalogueTrack('aOld')]);
+  await original;
+  assert.equal(searches, 1);
+  assert.deepEqual(loads, []);
+});
