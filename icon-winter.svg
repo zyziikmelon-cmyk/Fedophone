@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="name">
+  <title id="name">Fedophone Winter</title>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#414bc9"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="#828bfa" stroke-opacity=".48"/>
+  <path fill="#fff" fill-rule="evenodd" transform="translate(9 15) scale(1.9)" d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-7.2l-4.4 3.4c-.5.4-1.2 0-1.2-.6V18A3.5 3.5 0 0 1 2.5 14.5v-8A3.5 3.5 0 0 1 6 3Zm1.2 3.6v7.6h2.4v-2.8h3.2V9.6H9.6V8.6h3.8v-2ZM15.63 7.9A4.2 4.2 0 0 1 15.63 13.3L14.4 12.27A2.6 2.6 0 0 0 14.4 8.93ZM17.94 6.23A6.8 6.8 0 0 1 17.94 14.97L16.71 13.94A5.2 5.2 0 0 0 16.71 7.26Z"/>
+  <path d="M38 18c1-8 5-12 12-12 5 0 8 3 9 8l-5 2-4-4-1 6Z" fill="#ee405d" stroke="#414bc9" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M38 17.4c3-1.6 8.4-2 12.9-.5a2.8 2.8 0 0 1-1.5 5.4 18 18 0 0 0-9.4.4 2.8 2.8 0 0 1-2-5.3Z" fill="#eefaff"/>
+  <circle cx="58" cy="14" r="3.3" fill="#eefaff"/>
+</svg>

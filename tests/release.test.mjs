@@ -27,7 +27,10 @@ function setup(options = {}) {
   const fake = vm.createContext({
     window, e:node, p:settings, Va:false, im:{on:false}, ty:options.desktop || null,
     URL, AbortController, X:key => key, ee:(key, values) => key.replace(/\{([a-z])\}/g, (_, name) => values[name]),
-    document:{createElement:() => ({}), addEventListener() {}}, g() {},
+    document:{
+      body:{classList:{contains: key => key === 'inapp' && !!options.installed}},
+      createElement:() => ({}), addEventListener() {}
+    }, g() {},
     sessionStorage:{getItem:key => storage.get(key), setItem:(key, value) => storage.set(key, value)},
     location:{
       href:'https://fedophone.pages.dev/?room=preserve#invite',
@@ -85,8 +88,8 @@ test('web manual check and background check share a fresh manifest request', asy
   assert.equal(app.node('ab-chk').disabled, false);
 });
 
-test('a later web build has safe release notes and can be deferred without hiding About action', async () => {
-  const app = setup();
+test('an installed app can defer newer web builds without hiding the About action', async () => {
+  const app = setup({installed:true});
   const next = String(Number(installed) + 1);
   const release = {web:{version:next, notes:['Русский'], notes_en:['<b>Literal note</b>']}};
   let pending = app.check();
@@ -114,6 +117,18 @@ test('a later web build has safe release notes and can be deferred without hidin
   app.respond({web:{...release.web, version:Number(next) + 1}});
   await pending;
   assert.equal(app.node('upd').hidden, false);
+});
+
+test('the website keeps the update banner and announcement hidden for a newer build', async () => {
+  const app = setup();
+  const next = Number(installed) + 1;
+  const pending = app.check();
+  app.respond({web:{version:next}});
+  await pending;
+  assert.equal(app.node('upd').hidden, true);
+  assert.equal(app.node('update-announcement').textContent, '');
+  assert.equal(app.node('ab-last').textContent, 'v' + next);
+  assert.equal(app.node('ab-go').hidden, false);
 });
 
 test('missing manifest metadata and failed checks do not report an up-to-date build', async () => {

@@ -270,7 +270,7 @@ test('a small explicit seek transmits the target before the local clock catches 
   const messages = [], changes = [];
   const Vm = {cur:track('x1'), a:{currentTime:12, duration:100, paused:false}};
   const globals = {
-    Vm, Va:true, cs:{open:true, send: message => messages.push(message)}, p:{},
+    Vm, Va:true, d:null, cs:{open:true, send: message => messages.push(message)}, p:{},
     Yh: () => true, ug() {}, Hg: (...args) => changes.push(args)
   };
   const sync = vm.runInNewContext(code('function Jg(', 'function Xg(') + '; ({Jg,Qg})', globals);
@@ -279,6 +279,38 @@ test('a small explicit seek transmits the target before the local clock catches 
   assert.equal(messages[0].seek, 1);
   sync.Qg(messages[0]);
   assert.equal(changes[0][2], 13);
+});
+
+test('a channel never sends or consumes music sync even with a stale call', () => {
+  const unexpected = () => assert.fail('channel music must stay local');
+  const sync = vm.runInNewContext(code('function Jg(', 'function Xg(') + '; ({Jg,Qg})', {
+    d:{k:'c'}, Va:true, im:{on:true}, p:{}, Vm:{cur:track('x1'),a:{}},
+    cs:{open:true,send:unexpected}, Ar:unexpected, Yh:unexpected
+  });
+  sync.Jg();
+  sync.Qg({tr:track('x1')});
+  sync.Qg({tr:track('x1')},true);
+});
+
+test('a group shares music control only while in its group call', async () => {
+  const sent = [], changes = [];
+  const globals = {
+    d:{k:'g'}, Va:false, im:{on:false}, p:{}, Vm:{cur:track('x1'),a:{currentTime:3,paused:false}},
+    Ar:async packet=>sent.push(packet), Yh:()=>true, ug(){}, Hg:(...args)=>changes.push(args)
+  };
+  const sync = vm.runInNewContext(code('function Jg(', 'function Xg(') + '; ({Jg,Qg})', globals);
+  sync.Jg(true,12);
+  assert.equal(sent.length,0);
+  globals.im.on=true;
+  sync.Jg(true,12);
+  assert.equal(sent[0].t,'groupMusic');
+  sync.Qg(sent[0].m,true);
+  assert.equal(changes[0][2],12);
+  globals.p.msync=false;
+  sync.Jg(false);
+  sync.Qg(sent[0].m,true);
+  assert.equal(sent.length,1);
+  assert.equal(changes.length,1);
 });
 
 test('a delayed cover lookup may be retried after a transient failure', async () => {
@@ -350,10 +382,10 @@ test('YouTube autoplay blocking waits for Play and embedding denial is a separat
     pauseVideo() {}
   }
   const YT = {Player};
-  const {facade} = player({YT, window:{YT}});
+  const {facade, nodes} = player({YT, window:{YT}});
   const errors = [];
   let blocks = 0;
-  facade.onerror = reason => errors.push(reason);
+  facade.onerror = reason => errors.push([reason, nodes.has('muyt')]);
   facade.onblocked = () => blocks++;
   facade.load(track('yaaaaaaaaaaa'), 0, false);
   await turn();
@@ -368,9 +400,58 @@ test('YouTube autoplay blocking waits for Play and embedding denial is a separat
   assert.deepEqual(calls, ['play']);
   events.onError({data:150});
   assert.equal(facade.failed, true);
-  assert.deepEqual(errors, [150]);
+  assert.deepEqual(errors, [[150, false]]);
   await facade.play();
   assert.deepEqual(calls, ['play']);
+});
+
+test('YouTube keeps an embedding denial raised before readiness', async () => {
+  let events, reason;
+  const YT = {Player: class { constructor(_frame, options) { events = options.events; } }};
+  const {facade, nodes} = player({YT, window:{YT}});
+  facade.onerror = error => { reason = error; };
+  facade.load(track('yaaaaaaaaaaa'), 22, false);
+  await turn();
+  events.onError({data:101});
+  await turn();
+  assert.equal(reason, 101);
+  assert.equal(facade.currentTime, 22);
+  assert.equal(nodes.has('muyt'), false);
+});
+
+test('a YouTube embed that never plays expires after an autoplay block', async () => {
+  let events, reason;
+  const deadlines = new Map();
+  let nextTimer = 0;
+  const YT = {Player: class {
+    constructor(_frame, options) { events = options.events; }
+    setVolume() {}
+    unMute() {}
+    loadVideoById() {}
+  }};
+  const {facade, nodes} = player({
+    YT, window:{YT},
+    setTimeout: (callback, ms) => {
+      deadlines.set(++nextTimer, {callback,ms});
+      return nextTimer;
+    },
+    clearTimeout: id => deadlines.delete(id)
+  });
+  facade.onerror = error => { reason = error; };
+  facade.load(track('yaaaaaaaaaaa'), 22, false);
+  await turn();
+  events.onReady();
+  await turn();
+  events.onAutoplayBlocked();
+  assert.equal(facade.blocked, true);
+  assert.equal(reason, undefined);
+  const timers = [...deadlines.values()];
+  assert.equal(timers.length, 1);
+  assert.equal(timers[0].ms, 12000);
+  timers[0].callback();
+  assert.equal(reason, 'timeout');
+  assert.equal(facade.currentTime, 22);
+  assert.equal(nodes.has('muyt'), false);
 });
 
 test('native autoplay rejection keeps the source for a user retry', async () => {
@@ -465,6 +546,17 @@ test('recovery keeps the list selection and play intent and stops at bounded att
   assert.deepEqual(loads, candidates.slice(0,4).map(source => ({source,position:28,paused:true})));
   assert.equal(notices.at(-1)[1], 'next');
   assert.equal(notices.at(-1)[2], selected.id);
+});
+
+test('a provider timeout skips queued YouTube alternatives and tries another provider', async () => {
+  const first = catalogueTrack('ybbbbbbbbbbb');
+  const second = catalogueTrack('yccccccccccc');
+  const audio = catalogueTrack('aGood');
+  const {recovery,loads,onError} = recoveryPlayer(async () => [first, second, audio]);
+  await onError(150);
+  await onError('timeout');
+  assert.equal(recovery.skipYoutube, true);
+  assert.deepEqual(loads.map(({source}) => source.id), [first.id, audio.id]);
 });
 
 test('late or repeated alternative lookups cannot replace a later selection', async () => {
