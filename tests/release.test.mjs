@@ -50,7 +50,8 @@ test('release manifest, rendered interface and service worker agree on the web b
   assert.equal(installed, manifest.web.version);
   assert(installed > 97);
   assert.equal(/fedophone-v(\d+)/.exec(read('sw.js').toString())[1], installed);
-  for (const [name, artifact] of [['Fedophone-Setup-x64.exe', manifest], ['Fedophone-app.asar', manifest.app]]) {
+  const nativeName = new URL(manifest.app.url).pathname.split('/').pop();
+  for (const [name, artifact] of [['Fedophone-Setup-x64.exe', manifest], [nativeName, manifest.app]]) {
     const bytes = read(name);
     assert.equal(bytes.length, artifact.size);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), artifact.sha256);

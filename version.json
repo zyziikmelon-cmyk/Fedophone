@@ -15,15 +15,14 @@
     "New winter city, Neon Nights effects, less memory"
   ],
   "app": {
-    "version": "1.6.16",
+    "version": "1.6.17",
     "electron": "39.8.10",
-    "url": "https://zyziikmelon-cmyk.github.io/Fedophone/Fedophone-app.asar",
+    "url": "https://zyziikmelon-cmyk.github.io/Fedophone/Fedophone-app-1.6.17.asar",
     "urls": [
-      "https://fedophone.pages.dev/Fedophone-app.asar",
-      "https://github.com/zyziikmelon-cmyk/Fedophone/releases/download/v1.6.16/Fedophone-app.asar"
+      "https://fedophone.pages.dev/Fedophone-app-1.6.17.asar"
     ],
-    "size": 2610634,
-    "sha256": "ec12c005cacc96d8b56d36e643df64e34bcd94f3629994804d8abe036c3090fd"
+    "size": 2942448,
+    "sha256": "fea79da4f6a5d3c537ed360fee2ef9fc325fc84c2adaa8aa997553dfbcf7a615"
   },
   "web": {
     "version": "101",

@@ -1,0 +1,134 @@
+--- a/main.js
++++ b/main.js
+@@ -108,7 +108,7 @@
+
+ // FEDO_DEBUG_GAME="process:Shown name" pretends that process is a game, for checking icon detection
+ if (process.env.FEDO_DEBUG_GAME) { const [pr, nm] = process.env.FEDO_DEBUG_GAME.split(':'); if (pr && nm) GAMES[pr.toLowerCase()] = nm; }
+-let win = null, splash = null, tray = null, current = null, quitting = false, busy = false, freeTimer = null, update = null;
++let win = null, splash = null, tray = null, current = null, quitting = false, busy = false, voiceActive = false, freeTimer = null, update = null;
+ const iconCache = new Map(), placeCache = new Map();
+
+ function run(file, args) {
+@@ -281,9 +281,6 @@
+   try {
+     const hit = await findGame();
+     if (hit) {
+-      let live = GSI.detailFor(hit.name);
+-      if (!live && hit.name === 'Roblox') live = await robloxPlace();
+-      if (live && live.heroSlug) live.art = await heroArt(live.heroSlug);
+       g = { name: hit.name, icon: await iconOf(hit.exe, hit.name), since: hit.since, detail: '', chips: [], art: '' };   // just the game, its icon and the time
+     }
+   } catch (e) {}
+@@ -580,10 +577,25 @@
+ }
+ function scheduleFree() {
+   clearTimeout(freeTimer);
+-  // a call keeps running in the background; without one the window is thrown away and rebuilt on the next open
++  freeTimer = null;
++  const hidden = win;
++  if (busy || !hidden || hidden.isDestroyed() || hidden.isVisible() || hidden.isMinimized()) return;
++  // Keep the tray without an idle renderer. A minimized window stays open.
+   freeTimer = setTimeout(() => {
+-    if (!busy && win && !win.isDestroyed() && !win.isVisible()) { win.destroy(); win = null; }
++    freeTimer = null;
++    if (!busy && win === hidden && !hidden.isDestroyed() && !hidden.isVisible() && !hidden.isMinimized()) {
++      hidden.destroy();
++      if (win === hidden) win = null;
++    }
+   }, 20000);
++}
++function updateAudioPriority() {
++  const os = require('os');
++  const level = voiceActive ? os.constants.priority.PRIORITY_ABOVE_NORMAL : os.constants.priority.PRIORITY_NORMAL;
++  for (const task of app.getAppMetrics()) {
++    if (task.pid !== win?.webContents.getOSProcessId() && !String(task.serviceName||'').includes('AudioService')) continue;
++    try { os.setPriority(task.pid, level); } catch {}
++  }
+ }
+ function showSplash() {
+   if (splash && !splash.isDestroyed()) return;
+@@ -677,7 +689,7 @@
+ function fixShortcutIcons() {
+   if (process.platform !== 'win32') return;
+   try {
+-    const ico = path.join(app.getPath('userData'), 'fedophone-2026.ico');
++    const ico = path.join(app.getPath('userData'), 'fedophone-winter-evening-2026.ico');
+     fs.writeFileSync(ico, fs.readFileSync(path.join(__dirname, 'build', 'icon.ico')));
+     const exe = process.execPath.toLowerCase(), A = app.getPath('appData'); let changed = 0;
+     const dirs = [app.getPath('desktop'), path.join(A, 'Microsoft', 'Windows', 'Start Menu', 'Programs'), path.join(A, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar'),
+@@ -772,7 +784,12 @@
+     ipcMain.on('fedo:open-clips', () => { try { fs.mkdirSync(CLIPS(), { recursive: true }); shell.openPath(CLIPS()); } catch (e) {} });
+     ipcMain.on('fedo:rc-stop', () => rcStop(false));
+     ipcMain.on('fedo:ink-close', () => { if (inkWin && !inkWin.isDestroyed()) inkWin.destroy(); inkWin = null; });
+-    ipcMain.on('fedo:busy', (e, on) => { busy = !!on; if (busy) clearTimeout(freeTimer); });
++    ipcMain.on('fedo:busy', (e, on, voice) => {
++      if (!win || win.isDestroyed() || e.sender !== win.webContents || e.senderFrame !== win.webContents.mainFrame || !okOrigin(e.senderFrame?.url||'')) return;
++      const next = !!on;
++      if (busy !== next) { busy = next; scheduleFree(); }
++      if (voiceActive !== !!voice) { voiceActive = !!voice; updateAudioPriority(); }
++    });
+     ipcMain.handle('fedo:vault-get', () => vaultRead());
+     ipcMain.on('fedo:vault-set', (e, v) => vaultWrite(v));
+     ipcMain.on('fedo:get-update', e => { if (update) e.sender.send('fedo:update', update); });
+@@ -789,18 +806,9 @@
+         fs.writeFileSync(STATE() + '.tmp', s); fs.renameSync(STATE() + '.tmp', STATE());   // never leave a half-written file
+       } catch (err) {}
+     });
+-    // during a call Fedophone gets a higher CPU priority, so a heavy game can't starve the voice
+-    let prioOn = null;
+-    setInterval(() => {
+-      const want = !!busy; if (want === prioOn && !want) return; prioOn = want;
+-      const os = require('os'), lvl = want ? os.constants.priority.PRIORITY_HIGH : os.constants.priority.PRIORITY_NORMAL;
+-      try { for (const m of app.getAppMetrics()) { try { os.setPriority(m.pid, lvl); } catch (e) {} } } catch (e) {}
+-    }, 5000);
++    // Audio service may start after the call or restart independently.
++    setInterval(() => { if (voiceActive) updateAudioPriority(); }, 12000);
+     ipcMain.on('fedo:cancel-update', () => { if (dl) { cancelled = true; try { dl.destroy() } catch (e) {} dl = null; sendUpd({ ...update, state: 'idle' }); } });
+-    // a call needs the full cache; idle in the tray does not
+-    setInterval(() => { try { if (!busy && win && !win.isDestroyed() && !win.isVisible()) win.webContents.session.clearCache(); } catch (e) {} }, 300000);
+-    // free what Chromium is holding whenever the window is out of sight
+-    setInterval(() => { try { if (win && !win.isDestroyed() && !win.isVisible()) { win.webContents.session.clearCodeCaches({}); } } catch (e) {} }, 60000);
+     showSplash();
+     createWindow();
+     // a PNG always loads (an .ico can come back empty, which made the tray icon invisible); 32 px drawn at 16 DIP stays sharp on HiDPI
+@@ -829,7 +837,17 @@
+     }, 3000);
+     setTimeout(checkUpdate, 6000); setInterval(checkUpdate, 6 * 3600e3);
+     try { session.defaultSession.preconnect({ url: SITE, numSockets: 2 }) } catch (e) {}
+-    tick(); setInterval(tick, 5000);
++    async function pollGame() {
++      try { await tick(); }
++      finally {
++        const visible = win && !win.isDestroyed() && win.isVisible() && !win.isMinimized();
++        setTimeout(pollGame, visible ? 5000 : 12000);
++      }
++    }
++    void pollGame();
++  });
++  app.on('window-all-closed', () => {
++    // Closing the idle renderer leaves the tray available to reopen the app.
+   });
+   app.on('before-quit', () => { quitting = true; });
+ }
+--- a/preload.js
++++ b/preload.js
+@@ -4,7 +4,7 @@
+   platform: 'windows',
+   onGame: cb => ipcRenderer.on('fedo:game', (e, g) => { try { cb(g) } catch (err) {} }),
+   version: () => ipcRenderer.invoke('fedo:version'),
+-  setBusy: on => ipcRenderer.send('fedo:busy', !!on),
++  setBusy: (on, voice) => ipcRenderer.send('fedo:busy', !!on, !!voice),
+   onUpdate: cb => { ipcRenderer.on('fedo:update', (e, u) => { try { cb(u) } catch (err) {} }); ipcRenderer.send('fedo:get-update'); },
+   openUpdate: () => ipcRenderer.send('fedo:open-update'),
+   checkUpdate: () => ipcRenderer.invoke('fedo:check-update'),
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "fedophone",
+   "productName": "Fedophone",
+-  "version": "1.6.16",
++  "version": "1.6.17",
+   "description": "Fedophone вЂ” chat, calls and streams with friends",
+   "main": "boot.js",
+   "author": "Fedophone",
