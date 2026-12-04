@@ -33,7 +33,7 @@ function client(overrides={}){
   section('async function ha(e,t)','const ga=')+'\n'+
   section('function ma(e)','async function ha(')+'\n'+
   'const '+section('Sp=[',',Mp=')+';\n'+
-  'const $p="";'+section('function qp(e)','function Dp()'),context);
+  'const $p="";'+section('function winterSeason(','function Dp()'),context);
  const run=expr=>vm.runInContext(expr,context);
  const tick=async()=>{const entry=[...timers].find(([,v])=>v.delay===800);assert(entry,'save timer');timers.delete(entry[0]);entry[1].fn();await turn()};
  return {p,context,run,requests,timers,values,storage,notices,tick};
@@ -160,6 +160,31 @@ test('calendar UI boundaries run from December 1 through January 1 inclusive',()
  for(const [date,unlocked] of [[[2026,10,30,12],0],[[2026,11,1,12],1],[[2026,11,31,12],31],[[2027,0,1,12],32],[[2027,0,2,12],0]]){
   const c=calendar(date);assert.equal((c.view.innerHTML.match(/class="ad[^\"]* can/g)||[]).length,unlocked,String(date));
  }
+});
+test('calendar uses Moscow midnight, including the final January 1 door',()=>{
+ const c=client();
+ const day=iso=>c.context.adventSchedule(new Date(iso));
+ assert.equal(day('2026-12-03T20:59:59Z').openUntil,3);
+ assert.equal(day('2026-12-03T21:00:00Z').openUntil,4);
+ assert.equal(day('2026-12-31T20:59:59Z').nextDoor,32);
+ assert.equal(day('2026-12-31T20:59:59Z').nextAt-day('2026-12-31T20:59:59Z').now,1000);
+ assert.equal(day('2026-12-31T21:00:00Z').openUntil,32);
+ assert.equal(day('2027-01-01T21:00:00Z').openUntil,0);
+});
+test('only the next gift has a live timer and more distant gifts say Soon',()=>{
+ const c=calendar([2026,11,4,12]);
+ assert.equal((c.view.innerHTML.match(/data-advent-next/g)||[]).length,1);
+ assert.match(c.view.innerHTML,/data-d="5"[^>]+>.*?data-advent-next/);
+ assert.match(c.view.innerHTML,/data-d="6"[^>]+>.*?Скоро/);
+});
+test('winter override and Neon Nights sale stop at their separate deadlines',()=>{
+ const c=client({theme:5});
+ assert.equal(c.context.neonSale(new Date('2026-12-04T12:00:00+03:00')).days,12);
+ assert.equal(c.context.neonSale(new Date('2026-12-15T20:59:59Z')).open,true);
+ assert.equal(c.context.neonSale(new Date('2026-12-15T21:00:00Z')).open,false);
+ assert.equal(c.context.winterSeason(new Date('2027-01-01T20:59:59Z')),true);
+ assert.equal(c.context.winterSeason(new Date('2027-01-01T21:00:00Z')),false);
+ assert.equal(c.p.theme,5);
 });
 test('future calendar doors cannot claim through the normal click handler',()=>{
  const c=calendar([2026,11,1,12]);c.context.ya=()=>{throw Error('future claim sent')};c.click(2);

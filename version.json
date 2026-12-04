@@ -26,18 +26,18 @@
     "sha256": "ec12c005cacc96d8b56d36e643df64e34bcd94f3629994804d8abe036c3090fd"
   },
   "web": {
-    "version": "100",
+    "version": "101",
     "notes": [
-      "Шапки групп и каналов открывают описание комнаты. Добавлены поиск и закрепление комнат, а также текстовые истории канала.",
-      "Музыкальное окно лучше помещается на небольших экранах. В каналах воспроизведение личное, в групповом звонке доступна синхронизация.",
-      "Логин и ник при регистрации вводятся отдельно. Обновлены оформление двух рамок и новогодняя веб-иконка.",
-      "Управление экраном в веб-клиенте освобождает зажатые кнопки при потере фокуса и прекращается при разрыве канала данных."
+      "Адвент-календарь показывает отсчёт до ближайшего подарка. Остальные закрытые дни помечены «Скоро».",
+      "В интерфейсе появился срок продажи «Неоновых ночей». Уже купленные наборы сохраняются.",
+      "На праздники включается «Зимний вечер» и новая зимняя иконка.",
+      "При сворачивании Windows-приложения веб-интерфейс убирает декоративные эффекты и ограничивает ресурсоёмкость показа экрана."
     ],
     "notes_en": [
-      "Group and channel headers open room details. Added room search, room pins and text stories for channels.",
-      "The music panel fits small screens better. Playback is personal in channels and can be synchronized in group calls.",
-      "Registration has separate username and display name fields. Updated two avatar frames and the winter web icon.",
-      "Remote control in the web client releases held input on focus loss and ends when the call data channel closes."
+      "The advent calendar counts down to the next gift. Later gifts show “Soon.”",
+      "The Neon Nights shop shows the sale deadline. Purchased sets stay available.",
+      "Winter Evening and a new winter icon are active for the holidays.",
+      "Minimizing the Windows app pauses decorative effects and reduces the cost of screen sharing."
     ]
   }
 }
