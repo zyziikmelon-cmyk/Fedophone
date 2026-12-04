@@ -1,0 +1,22 @@
+--- a/main.js
++++ b/main.js
+@@ -689,7 +689,7 @@
+ function fixShortcutIcons() {
+   if (process.platform !== 'win32') return;
+   try {
+-    const ico = path.join(app.getPath('userData'), 'fedophone-winter-evening-2026.ico');
++    const ico = path.join(app.getPath('userData'), 'fedophone-winter-evening-2026-v2.ico');
+     fs.writeFileSync(ico, fs.readFileSync(path.join(__dirname, 'build', 'icon.ico')));
+     const exe = process.execPath.toLowerCase(), A = app.getPath('appData'); let changed = 0;
+     const dirs = [app.getPath('desktop'), path.join(A, 'Microsoft', 'Windows', 'Start Menu', 'Programs'), path.join(A, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar'),
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "fedophone",
+   "productName": "Fedophone",
+-  "version": "1.6.17",
++  "version": "1.6.18",
+   "description": "Fedophone вЂ” chat, calls and streams with friends",
+   "main": "boot.js",
+   "author": "Fedophone",

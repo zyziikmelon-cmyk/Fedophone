@@ -15,28 +15,30 @@
     "New winter city, Neon Nights effects, less memory"
   ],
   "app": {
-    "version": "1.6.17",
+    "version": "1.6.18",
     "electron": "39.8.10",
-    "url": "https://zyziikmelon-cmyk.github.io/Fedophone/Fedophone-app-1.6.17.asar",
+    "url": "https://zyziikmelon-cmyk.github.io/Fedophone/Fedophone-app-1.6.18.asar",
     "urls": [
-      "https://fedophone.pages.dev/Fedophone-app-1.6.17.asar"
+      "https://fedophone.pages.dev/Fedophone-app-1.6.18.asar"
     ],
-    "size": 2942448,
-    "sha256": "fea79da4f6a5d3c537ed360fee2ef9fc325fc84c2adaa8aa997553dfbcf7a615"
+    "size": 2988634,
+    "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "101",
+    "version": "102",
     "notes": [
-      "Адвент-календарь показывает отсчёт до ближайшего подарка. Остальные закрытые дни помечены «Скоро».",
-      "В интерфейсе появился срок продажи «Неоновых ночей». Уже купленные наборы сохраняются.",
-      "На праздники включается «Зимний вечер» и новая зимняя иконка.",
-      "При сворачивании Windows-приложения веб-интерфейс убирает декоративные эффекты и ограничивает ресурсоёмкость показа экрана."
+      "Восстановлены рисунки рамок и предпросмотр. Адвент-рамки видны после получения.",
+      "Покупка рамок теперь внутри Fedophone. У купленных рамок скрывается цена.",
+      "В каналах появились фото и видео в историях, реакции, ссылки и повторная публикация.",
+      "В профилях комнат появились настройки звука, историй и приглашений.",
+      "Обновлены три строки, Edit, полный текст, подарки и зимняя иконка."
     ],
     "notes_en": [
-      "The advent calendar counts down to the next gift. Later gifts show “Soon.”",
-      "The Neon Nights shop shows the sale deadline. Purchased sets stay available.",
-      "Winter Evening and a new winter icon are active for the holidays.",
-      "Minimizing the Windows app pauses decorative effects and reduces the cost of screen sharing."
+      "Restored frame artwork and preview. Advent frames appear once earned.",
+      "Frame purchases stay inside Fedophone. Purchased frames no longer display prices.",
+      "Channel stories can include photos and videos, and support likes, links and reposting.",
+      "Added room controls for sound, stories and invitations.",
+      "Refined three-line, Edit and full lyrics, Advent gifts, and the winter icon."
     ]
   }
 }

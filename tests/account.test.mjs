@@ -201,3 +201,18 @@ test('failed claims and responses after an account switch do not create earned-d
  result=defer();c.click(1);c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
  result.resolve({ok:true,got:['nst','nypine']});await turn();assert.equal(c.p.adv,undefined);
 });
+
+test('wallet changes and refreshes are serialized for the same account', async()=>{
+ const c=client({coins:450,owned:[]});
+ const purchase=c.run('ha("/w/buy",{it:"deco:paws"})');
+ const refresh=c.run('ha("/w",{})');
+ assert.deepEqual(c.requests.map(item=>item.path),['/w/buy']);
+ c.requests[0].resolve({ok:true,w:{c:340,o:['deco:paws']}});
+ await purchase;
+ await turn();
+ assert.deepEqual(c.requests.map(item=>item.path),['/w/buy','/w']);
+ c.requests[1].resolve({ok:true,w:{c:340,o:['deco:paws']}});
+ await refresh;
+ assert.equal(c.p.coins,340);
+ assert.deepEqual(Array.from(c.p.owned),['deco:paws']);
+});

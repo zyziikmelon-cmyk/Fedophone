@@ -2,7 +2,7 @@
   <title id="name">Fedophone Winter Evening</title>
   <defs>
     <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#16134b"/><stop offset=".58" stop-color="#35428a"/><stop offset="1" stop-color="#9476a8"/>
+      <stop stop-color="#141a4b"/><stop offset=".6" stop-color="#3b5392"/><stop offset="1" stop-color="#b68196"/>
     </linearGradient>
     <linearGradient id="snow" x2="0" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#f8fcff"/><stop offset="1" stop-color="#b5caff"/>
@@ -11,16 +11,22 @@
   </defs>
   <g clip-path="url(#tile)">
     <path d="M2 2h60v60H2z" fill="url(#sky)"/>
+    <path d="M2 32C15 26 18 7 37 10c6 1 11 5 16 6C37 10 26 14 19 24 13 32 7 34 2 34Z" fill="#74dfca" opacity=".27"/>
     <path d="M2 40 14 29l8 7 11-13 13 14 6-7 10 8v24H2Z" fill="#242b61"/>
+    <path d="m9 34 5-5 5 5-4-1-2 2zm19-5 5-6 6 6-5-1-2 2z" fill="#b9c9ed" opacity=".75"/>
     <path d="m2 47 12-4 12 4 16-6 10 2 10-5v24H2Z" fill="#151d44"/>
     <path d="M2 55c14-7 27 3 39-2 7-3 15-3 21-1v10H2Z" fill="#dadef9"/>
-    <path d="m12 50 4-6h-3l5-8 5 8h-3l4 6zm33 2 5-7h-3l7-10 7 10h-4l5 7z" fill="#243f58"/>
-    <path d="m14 46 4-8 4 8zm35 1 5-10 5 10z" fill="#eefaff"/>
+    <path d="m4 51 4-5H6l4-7 4 7h-2l4 5zm40 1 5-7h-3l7-10 7 10h-4l5 7z" fill="#29435e"/>
+    <path d="m7.5 44 2.5-5 2.5 5zm42 0 3.5-9 4.5 9-4-1z" fill="#edf8ff"/>
+    <path d="M32 54h9v-5l-4.5-4-4.5 4zm9.5 1h7v-4l-3.5-3-3.5 3z" fill="#353c5e"/>
+    <path d="m31 49 5.5-5 5.5 5H39l-2.5-2-2.5 2zm9.5 2 4.5-4 4.5 4H47l-2-1.6-2 1.6z" fill="#f3f5ff"/>
+    <path d="M35 50h3v2.8h-3zm9 2h2v1.7h-2z" fill="#ffc77b"/>
     <path d="M49 10c6 0 9 2 10 8m-11-9 2 4 5 1-4 2-1 5-2-4-5-2 4-2Z" fill="#ffd888" stroke="#ffd888" stroke-width=".6" stroke-linecap="round"/>
     <g fill="#eaf4ff"><circle cx="12" cy="12" r="1"/><circle cx="24" cy="10" r=".7"/><circle cx="38" cy="9" r="1"/><circle cx="56" cy="25" r=".9"/><circle cx="8" cy="28" r=".8"/><circle cx="10" cy="52" r=".9"/><circle cx="34" cy="53" r=".8"/></g>
     <path fill="#141b48" transform="translate(11 14) scale(1.75)" d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-7.2l-4.4 3.4c-.5.4-1.2 0-1.2-.6V18A3.5 3.5 0 0 1 2.5 14.5v-8A3.5 3.5 0 0 1 6 3Z"/>
     <path fill="url(#snow)" fill-rule="evenodd" transform="translate(11 13) scale(1.75)" d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-7.2l-4.4 3.4c-.5.4-1.2 0-1.2-.6V18A3.5 3.5 0 0 1 2.5 14.5v-8A3.5 3.5 0 0 1 6 3Zm1.2 3.6v7.6h2.4v-2.8h3.2V9.6H9.6V8.6h3.8v-2ZM15.63 7.9A4.2 4.2 0 0 1 15.63 13.3L14.4 12.27A2.6 2.6 0 0 0 14.4 8.93ZM17.94 6.23A6.8 6.8 0 0 1 17.94 14.97L16.71 13.94A5.2 5.2 0 0 0 16.71 7.26Z"/>
     <path d="M17 20c1-3 6-3 9-3h15c5 0 7 2 7 5-3 1-5-1-8-1-4-1-6 1-10 1-5 0-7-2-13-2Z" fill="#fff"/>
+    <path d="M13 57c5-1 9-1 14 0m17 1c5-1 10-1 14-1" fill="none" stroke="#f8fcff" stroke-opacity=".72" stroke-linecap="round"/>
   </g>
   <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#d8e6ff" stroke-opacity=".5"/>
 </svg>
