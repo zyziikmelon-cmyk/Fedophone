@@ -58,17 +58,15 @@ test('release manifest, rendered interface and service worker agree on the web b
   }
 });
 
-test('indexable home has consistent canonical URL and visible brand aliases', () => {
+test('indexable home keeps search aliases in metadata with the Fedophone title', () => {
   const canonical = /<link rel="canonical" href="([^"]+)"/.exec(page)[1];
   const data = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page)[1]);
   assert.equal(data['@type'], 'WebSite');
   assert.equal(data.url, canonical);
   assert.equal(data.name, 'Fedophone');
-  const welcome = page.match(/<h1>Fedophone<\/h1>\s*<p class="wsub">([^\n]+)/)[1];
-  for (const alias of data.alternateName) {
-    assert(welcome.includes(alias));
-    assert(page.match(/<title>([^<]+)/)[1].includes(alias));
-  }
+  assert.deepEqual(data.alternateName, ['Федофон', 'Фидафон']);
+  assert.match(page, /<title>Fedophone<\/title>/);
+  assert.match(page, /<meta property="og:title" content="Fedophone">/);
   assert(read('sitemap.xml').toString().includes('<loc>' + canonical + '</loc>'));
   assert(read('robots.txt').toString().includes('Sitemap: ' + canonical + 'sitemap.xml'));
 });

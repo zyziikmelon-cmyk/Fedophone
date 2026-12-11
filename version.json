@@ -25,20 +25,18 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "102",
+    "version": "103",
     "notes": [
-      "Восстановлены рисунки рамок и предпросмотр. Адвент-рамки видны после получения.",
-      "Покупка рамок теперь внутри Fedophone. У купленных рамок скрывается цена.",
-      "В каналах появились фото и видео в историях, реакции, ссылки и повторная публикация.",
-      "В профилях комнат появились настройки звука, историй и приглашений.",
-      "Обновлены три строки, Edit, полный текст, подарки и зимняя иконка."
+      "В карточке канала появились отдельные вкладки для медиа, файлов, ссылок, музыки, GIF и голосовых.",
+      "Квадратные превью заполняют плитки. По нажатию открывается полный исходник.",
+      "Описание и приглашение собраны в карточке. Уведомления можно настроить на этом устройстве.",
+      "Владелец открывает редактирование карандашом. Подписчикам показывается число активных подключений."
     ],
     "notes_en": [
-      "Restored frame artwork and preview. Advent frames appear once earned.",
-      "Frame purchases stay inside Fedophone. Purchased frames no longer display prices.",
-      "Channel stories can include photos and videos, and support likes, links and reposting.",
-      "Added room controls for sound, stories and invitations.",
-      "Refined three-line, Edit and full lyrics, Advent gifts, and the winter icon."
+      "Channel info has separate tabs for media, files, links, music, GIFs and voice messages.",
+      "Photos and videos fill square tiles. Open a tile to see the full original.",
+      "Channel info groups the description and invite. Notification preferences are set on the device.",
+      "Owners can edit via the pencil. Readers see the count of active connections."
     ]
   }
 }
