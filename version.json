@@ -25,21 +25,17 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "104",
+    "version": "105",
     "notes": [
-      "Название встроенной ленты «Новости Fedophone» открывает её карточку.",
-      "Название комнаты в боковой колонке тоже открывает карточку. В общих материалах появилась вкладка стикеров.",
-      "Публичная ссылка на канал Fedophone и настройка индикатора новостей доступны из карточки.",
-      "В карточках больше нет счётчика подключений."
+      "У каналов новая панель с материалами и одним переключателем звука.",
+      "Закрытие чата разворачивает звонок. Карандаш расположен в левом верхнем углу демонстрации."
     ],
     "notes_en": [
-      "The Fedophone News title opens its information card.",
-      "Room titles in the sidebar open room info. Shared content now includes stickers.",
-      "Copy the public link and adjust the news indicator from the Fedophone channel card.",
-      "Channel cards no longer show connection counts."
+      "Channel details have a new layout, a materials strip, and one sound toggle.",
+      "Closing chat expands the call. Drawing tools open from the upper-left of the shared screen."
     ],
-    "html_sha256": "b570f56277bb0f92a87464482ad7232c15b24198df8d5f2f2ad24f8c0475bd64",
-    "details": false,
+    "html_sha256": "6c6c5a3f256a58815ee0051431b9603382d5687d9bcc09aae6de56e14a8868ae",
+    "details": true,
     "date": "2026-12-12"
   }
 }
