@@ -615,7 +615,7 @@ body.noanim .av[data-deco]::after { --frame-still: var(--frame-still-art); }
 <div id="app">
   <div class="rail">
     <div class="srv home" id="home" title="На главную"><svg><use href="#i-logo"/></svg></div>
-    <div class="srv news" id="railnews" title="Канал Fedophone">📢<i class="nb" hidden></i></div>
+    <div class="srv news" id="railnews" title="Новости Fedophone">📢<i class="nb" hidden></i></div>
     <hr>
     <div id="rooms"></div>
     <div class="srv add" id="newroom" title="Новая комната"><svg><use href="#i-plus"/></svg></div>
@@ -864,10 +864,14 @@ body.noanim .av[data-deco]::after { --frame-still: var(--frame-still-art); }
     <section id="s-about">
       <h2>О приложении</h2>
       <div class="sgrp"><div class="sgt">📦 <span>Версия</span></div>
-          <div class="opt"><div>Версия интерфейса</div><b id="ab-site">v103</b></div>
+          <div class="opt"><div id="about-version-label">Версия</div><b>1</b></div>
+          <div class="opt"><div id="about-build-label">Сборка</div><b>001</b></div>
+          <details class="about-technical"><summary id="about-technical-label">Технические сведения</summary>
+          <div class="opt"><div>Версия интерфейса</div><b id="ab-site">v104</b></div>
         <div class="opt"><div>Последняя версия интерфейса</div><b id="ab-last">—</b></div>
         <div class="opt desk-only"><div>Установленная версия Windows</div><b id="ab-desk">—</b></div>
         <div class="opt desk-only"><div>Последняя сборка Windows</div><b id="ab-native-last">—</b></div>
+        </details>
         <div class="updbox" id="ab-upd">
           <div><b id="ab-ut" role="status"></b><small id="ab-us" role="status"></small><div class="ubar" id="ab-bar" hidden><i></i></div></div>
           <button type="button" class="btn" id="ab-go" hidden>Обновить интерфейс</button>
@@ -876,7 +880,7 @@ body.noanim .av[data-deco]::after { --frame-still: var(--frame-still-art); }
         </div>
       </div>
       <div class="sgrp"><div class="sgt">💬 <span>Связь с нами</span></div>
-        <div class="abtn"><button class="btn ghost" type="button" id="ab-idea">💡 Предложить идею</button><button class="btn ghost" type="button" id="ab-ideas" hidden>📬 Идеи от людей</button><button class="btn ghost" type="button" id="ab-support">🛟 Поддержка</button><button class="btn ghost" type="button" id="ab-news">📢 Канал Fedophone</button><a class="btn ghost" href="https://t.me/fedophone" target="_blank">✈️ Канал в Telegram</a></div>
+        <div class="abtn"><button class="btn ghost" type="button" id="ab-idea">💡 Предложить идею</button><button class="btn ghost" type="button" id="ab-ideas" hidden>📬 Идеи от людей</button><button class="btn ghost" type="button" id="ab-support">🛟 Поддержка</button><button class="btn ghost" type="button" id="ab-news">📢 <span>Новости Fedophone</span></button><a class="btn ghost" href="https://t.me/fedophone" target="_blank">✈️ Канал в Telegram</a></div>
       </div>
       <div class="sgrp"><div class="sgt">📄 <span>Документы и проверка</span></div>
         <div class="abtn"><a class="btn ghost" href="privacy.html" target="_blank">🔒 Конфиденциальность</a><a class="btn ghost" href="terms.html" target="_blank">📜 Условия</a><a class="btn ghost" href="impressum.html" target="_blank">🏷 Impressum</a><a class="btn ghost" href="net.html" target="_blank">📶 Проверка связи</a></div>
@@ -1440,7 +1444,29 @@ function zi(force){
     if(!response.ok)return;
     const body=await response.text();
     if(this.ctopic!==topic)return;
-    body.split("\n").forEach((e=>{if(e.trim())try{const t=JSON.parse(e);"message"===t.event&&"string"==typeof t.message&&this.recv(t.message)}catch(e){}}))}catch(e){}finally{clearTimeout(timeout)}}}let hr=null,gr="",yr=0,vr=!1,br=null,wr="",kr=!1,xr=!1;const Sr=Date.now().toString(36)+Math.random().toString(36).slice(2,10),Mr=new Set;let Tr=Promise.resolve();const Lr="function"==typeof CompressionStream&&"function"==typeof DecompressionStream;async function $r(e,t){const n=new Blob([e]).stream().pipeThrough(t?new DecompressionStream("deflate"):new CompressionStream("deflate"));return new Uint8Array(await new Response(n).arrayBuffer())}async function Cr(e){const t=await crypto.subtle.importKey("raw",Ji.encode(e),"PBKDF2",!1,["deriveBits"]),n=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:Ji.encode("fedophone-v4-salt"),iterations:31e4,hash:"SHA-256"},t,384));hr=await crypto.subtle.importKey("raw",n.slice(0,32),{name:"AES-GCM"},!1,["encrypt","decrypt"]);const o="fedophone/v4/"+[...n.slice(32,48)].map((e=>e.toString(16).padStart(2,"0"))).join("");Rr.forEach((e=>e.setTopic(o)));if(typeof rememberStoryRoom==="function")rememberStoryRoom(e,o.slice(-32))}function Er(e){return wr!==e&&(wr=e,br=Cr(e)),br}async function Ar(e,t){if(!hr)return;e.from=Sr,e.mid=e.mid||Math.random().toString(36).slice(2),e.v=4;let n=Ji.encode(JSON.stringify(e));if(Lr&&kr&&n.length>400)try{const e=await $r(n),t=new Uint8Array(e.length+1);t[0]=1,t.set(e,1),n=t}catch(e){}const o=crypto.getRandomValues(new Uint8Array(12)),a=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:o},hr,n)),i=new Uint8Array(12+a.length);if(i.set(o),i.set(a,12),"one"!==t)Rr.forEach((n=>{const o=n instanceof mr;("mqtt"===t||"box"===t)&&o||"ntfy"===t&&!o||n.pub(i,e,"box"===t)}));else{const t=Rr.filter((e=>e.ok&&!(e instanceof mr))).sort(((e,t)=>e.rx+e.tx-(t.rx+t.tx)));t[0]&&t[0].pub(i,e,!1)}}let qr=null;function Dr(){clearTimeout(qr),qr=setTimeout((()=>{vr&&kl.length&&Ar({t:"box",l:kl.slice(-30)},"box")}),800)}async function Pr(e,t){if(!hr||!vr||e.length<29)return;let n;try{let t=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:e.slice(0,12)},hr,e.slice(12)));if(1===t[0]){if(!Lr)return;t=await $r(t.subarray(1),!0)}n=JSON.parse(Qi.decode(t))}catch(e){return}if(!n||"string"!=typeof n.from||n.from===Sr||Mr.has(n.mid))return;if(Mr.add(n.mid),Mr.size>1500&&Mr.clear(),n.to&&n.to!==Sr)return;const o="chat"===n.t&&n.m?+n.m.ts:Date.now();"bye"!==n.t&&"box"!==n.t&&Date.now()-o<6e4&&(Za=Date.now(),Ja=t||"m","n"===Ja?ei=Za:Xa=Za),n.v||xr||(xr=!0,Zl("⚠ У друга старая версия Fedophone — пусть откроет твою ссылку заново и нажмёт Ctrl+F5")),Tr=Tr.then((()=>vc(n,t))).catch((()=>{}))}const Rr=Ki.map((e=>new ur(e,Pr,Hr)));setInterval((()=>{const e=Rr.find((e=>e instanceof ur&&e.ok));e&&e.onl(),rr()}),3e4),setTimeout((()=>{const e=Rr.find((e=>e instanceof ur&&e.ok));e&&e.onl(),rr()}),4e3),setInterval(rr,15e3);const jr=[{d:"2026-11-17",t:"Связь стала устойчивее 📶",x:"Когда пинг начинает расти, демка и камера теперь сами сбавляют качество, чтобы голос и пинг оставались нормальными, а потом плавно возвращают картинку. Звук сам добавляет себе запас, если начинает подъедаться. Файлы во время звонка идут медленнее и не душат связь. И обновили рамки: лапки свисают сверху, ушки и рожки прямо на ободке, паутина вокруг аватарки, у катаны появился взмах."},{d:"2026-11-16",t:"Рамки 3.0 — теперь прямо на аватарке ✨",x:"Перерисовали 20 рамок: гирлянда из сердечек, большие кошачьи лапки, которые мнут аватарку, пушистые ушки прямо на голове, котик с усами, новая корона, ледяной ободок с сосульками, катана, венок из сладостей, королевская мантия, Чертёнок с крылышками, свечки-корона, Кактусы на дюне, Кристаллы, розовая Осьминожка на голове, переливающиеся пузыри, Музыка с пластинкой, сундук с сокровищами, Кинотеатр с хлопушкой и осенний венок. С цветочного венка теперь слетают листики."},{d:"2026-11-16",t:"Рамки 2.0 и новые значки 🐾",x:"Рамки стали богаче: белые кошачьи лапки, которые мнут аватарку, Паук на паутине, Катана со взмахом, Сокровища, Снеговик в шарфе на сугробе, Подарок с бантом, Кактусы в шляпе, Кинотеатр и осенняя ветка. Ушки и Музыка вернулись в любимом виде, а у Цветочного венка теперь шелестят листики. Значки у ника перерисованы в стиле Fedophone. И теперь можно удалить у всех любое сообщение в чате на двоих."},{d:"2026-11-16",t:"19 новых рамок 🎨",x:"Перерисовали рамки в стиле Fedophone: Клинок, Хром, Свечки, Паучок, Мантия, Монетки, Сердечки, Ушки, Попкорн, Кактус, Рожки, Пузырьки, Музыка, Листопад, Карамель, Осьминожка, Снеговик, Бабочки и Бантик. Любимые рамки остались как были. И починили анимации: окна и панели больше не «прилетают» из другого места."},{d:"2026-11-16",t:"Починили звонилку и iPhone 🔧",x:"Мелодия звонка больше не играет после ответа, а новогодняя доигрывает куплет целиком. На iPhone шапка больше не залезает под часы. Связь: ровные палочки и замочек — звонок зашифрован напрямую между вами, его не слышит никто, даже мы. Звуки в звонке — ровной сеткой. «Играет в…» теперь зелёным. ИИ-шумодав, цвета темы и исчезающие сообщения бесплатны для всех. В «Поддержке» можно написать создателю лично на почту."},{d:"2026-11-16",t:"Телефон стал удобным 📱",x:"На телефоне появился список твоих чатов, групп и каналов — больше не нужно заходить заново. Голосовое и кружок теперь на одной кнопке: нажми — переключить, удерживай — записать, отпусти — отправить. В шапке чата ⋯: поиск, очистить переписку у себя или у обоих, удалить только свои сообщения. Полоса «друг играет в Dota 2 · 27 мин» прямо в чате. Экран друга можно приближать двумя пальцами. Голос стал приходить быстрее."},{d:"2026-11-16",t:"Чат где удобно + новые приложения 💻📱",x:"Во время звонка чат можно поставить справа, снизу или слева — кнопка в шапке чата, а ширину тянешь мышкой за край. Вышло приложение для Windows 1.6.10: клавиатура при управлении мышью, кнопки больше не залипают, экран друга сам выскакивает в окошке, когда сворачиваешь Fedophone. И новое приложение для Android: файлы, клипы и записи сохраняются в «Загрузки», а крупный шрифт телефона больше не ломает экран."},{d:"2026-11-15",t:"Ивенты в управлении и настройки групп 🎮",x:"Когда друг играет за тебя, выбери ивент: «Эстафета» — пульт переходит каждую минуту, «Саботаж» — друг врывается на 5 секунд в любой момент, «Пополам» — друг целится мышью, а ты бегаешь на клавиатуре. У групп и каналов появились настройки (⚙ сверху): название, описание, аватарка и градиент. На телефоне звонок стал как FaceTime — друг на весь экран, ты в углу."},{d:"2026-11-15",t:"Любые файлы до 360 МБ и клипы со всеми 📎",x:"Скрепка теперь отправляет любые файлы — архивы, моды, документы — до 360 МБ, напрямую другу. Если связь оборвалась, файл докачается сам. Клипы (последние 30 секунд) и запись звонка теперь снимают всех: экран крупно и каждого из вас в плитке. И экран друга можно вынести в маленькое окно поверх всех — кнопка «Поверх всех»."},{d:"2026-11-15",t:"Кружки, рулетка и звук демки 🎬",x:"Кружки — короткие видеосообщения до 30 секунд: кнопка с кружком рядом с микрофоном. «Что посмотреть» в меню ⋯ во время звонка — общий список на двоих и рулетка, если не можете выбрать. И теперь друг слышит звук твоего экрана, когда ты его показываешь, — без эха своего голоса."},{d:"2026-11-15",t:"Подарок на старте — 350 монет 🎁",x:"До 1 декабря у каждого на счету будет 350 монет — бесплатно, просто за то, что ты с нами в самом начале. Трать их на рамки аватара. Зашёл — и они уже твои."},{d:"2026-11-15",t:"Новые рамки аватара 🎨",x:"Переделали рамки в едином мультяшном стиле: наушники, лава, призраки, светлячок, сакура, радуга, океан с китом, звёзды, яд, воздушные шарики, цветочный венок и лапки. Загляни в Настройки → Профиль."},{d:"2026-11-15",t:"Фитилёк и монеты 🔥🪙",x:"Нажми на фитилёк рядом с именем друга — теперь видно, сколько дней он горит. Пропустил день? Не страшно: 5 восстановлений в месяц не дадут ему погаснуть. Монеты: +1 за вход каждый день, +5 за 30 минут звонка, +3 за победу в игре. На них можно купить рамки радуга, яд, звёзды, пиксельные сердечки и океан."},{d:"2026-11-15",t:"Точный онлайн 👀",x:"Счётчик «сейчас в Fedophone» стал честнее — твои вкладки и перезагрузки считаются один раз. Нажми на него, чтобы узнать подробнее."}];function Fr(){return jr.length?jr[0].d+jr[0].t:""}function Ir(){try{return localStorage.getItem("fp-news-seen")||""}catch(e){return""}}function Ur(){const e=document.querySelector("#railnews .nb");e&&(e.hidden=Ir()===Fr())}function Nr(){if(document.getElementById("newsmodal"))return;try{localStorage.setItem("fp-news-seen",Fr())}catch(e){}Ur();const e=document.createElement("div");e.id="newsmodal",e.className="sheet";const t=jr.map((e=>`<div class="newsp"><div class="newsh"><b>${ce(e.t)}</b><time>${ce(e.d)}</time></div><p>${ce(e.x)}</p></div>`)).join("");e.innerHTML=`<div class="sheetc"><button class="sx" type="button">✕</button><h3>📢 ${ce(X("Канал Fedophone"))}</h3><p style="margin-bottom:12px">${ce(X("Официальные новости: что нового, что добавилось и что изменилось. Сюда пишет только Fedophone."))}</p>${t}</div>`,document.body.append(e);const n=()=>e.remove();e.querySelector(".sx").onclick=n,e.onclick=t=>{t.target===e&&n()}}function Or(){if(document.getElementById("supmodal"))return;const e=[[X("Fedophone бесплатный?"),X("Да. Звонки, видео, чат и показ экрана — бесплатно. PLUS сейчас тоже бесплатен для всех, кто заходит сейчас.")],[X("Как получить монеты?"),X("Заходи каждый день (+1), звони друзьям (+5 за 30 минут), выигрывай в играх (+3 раз в 2 дня). На монеты берутся рамки и сезонные наборы.")],[X("Звонок не соединяется"),X("Подожди 10–20 секунд: связь ищет лучший путь. Если не вышло — переоткройте комнату оба и попробуйте снова. Проверка связи есть в настройках снизу.")],[X("Нашёл ошибку или есть идея"),X("Напиши нам в Telegram — отвечаем и чиним.")]],t=document.createElement("div");t.id="supmodal",t.className="sheet",t.innerHTML=`<div class="sheetc"><button class="sx" type="button">✕</button><h3>💬 ${ce(X("Поддержка Fedophone"))}</h3>`+e.map((([e,t])=>`<div class="newsp"><div class="newsh"><b>${ce(e)}</b></div><p>${ce(t)}</p></div>`)).join("")+`<div class="newsp"><div class="newsh"><b>${ce(X("Написать создателю лично"))}</b></div><p>${ce(X("Предложение, жалоба или просто спасибо — письмо читает сам создатель Fedophone, без ботов и шаблонов."))}</p><div class="srow"><a class="supmail" href="#">✉️ ${ce(X("Написать на почту"))}</a></div></div><div class="srow"><a href="https://t.me/fedophone" target="_blank" rel="noopener">${ce(X("Написать в Telegram"))}</a><a href="net.html" target="_blank">${ce(X("Проверка связи"))}</a></div></div>`,document.body.append(t);const n=()=>t.remove();t.querySelector(".sx").onclick=n,t.onclick=e=>{e.target===t&&n()};{const e=t.querySelector(".supmail");if(e)try{const t=(new TextDecoder).decode(Uint8Array.from(atob("bW9jLmxpYW1nQG5vaHBvZGVm"),(e=>e.charCodeAt(0))).reverse());e.href="mailto:"+t+"?subject="+encodeURIComponent("Fedophone"),e.title=t}catch(e){}}}["railnews","ab-news"].forEach((t=>{const n=e(t);n&&(n.onclick=Nr)})),["railhelp","ab-support"].forEach((t=>{const n=e(t);n&&(n.onclick=Or)})),setTimeout(Ur,1500),Rr.push(new mr(Pr,Hr));const _r=Rr[Rr.length-1];setTimeout(Hr,1e4);const Br=Date.now();function fedoSignalReady(transport){
+    body.split("\n").forEach((e=>{if(e.trim())try{const t=JSON.parse(e);"message"===t.event&&"string"==typeof t.message&&this.recv(t.message)}catch(e){}}))}catch(e){}finally{clearTimeout(timeout)}}}let hr=null,gr="",yr=0,vr=!1,br=null,wr="",kr=!1,xr=!1;const Sr=Date.now().toString(36)+Math.random().toString(36).slice(2,10),Mr=new Set;let Tr=Promise.resolve();const Lr="function"==typeof CompressionStream&&"function"==typeof DecompressionStream;async function $r(e,t){const n=new Blob([e]).stream().pipeThrough(t?new DecompressionStream("deflate"):new CompressionStream("deflate"));return new Uint8Array(await new Response(n).arrayBuffer())}async function Cr(e){const t=await crypto.subtle.importKey("raw",Ji.encode(e),"PBKDF2",!1,["deriveBits"]),n=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:Ji.encode("fedophone-v4-salt"),iterations:31e4,hash:"SHA-256"},t,384));hr=await crypto.subtle.importKey("raw",n.slice(0,32),{name:"AES-GCM"},!1,["encrypt","decrypt"]);const o="fedophone/v4/"+[...n.slice(32,48)].map((e=>e.toString(16).padStart(2,"0"))).join("");Rr.forEach((e=>e.setTopic(o)));if(typeof rememberStoryRoom==="function")rememberStoryRoom(e,o.slice(-32))}function Er(e){return wr!==e&&(wr=e,br=Cr(e)),br}async function Ar(e,t){if(!hr)return;e.from=Sr,e.mid=e.mid||Math.random().toString(36).slice(2),e.v=4;let n=Ji.encode(JSON.stringify(e));if(Lr&&kr&&n.length>400)try{const e=await $r(n),t=new Uint8Array(e.length+1);t[0]=1,t.set(e,1),n=t}catch(e){}const o=crypto.getRandomValues(new Uint8Array(12)),a=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:o},hr,n)),i=new Uint8Array(12+a.length);if(i.set(o),i.set(a,12),"one"!==t)Rr.forEach((n=>{const o=n instanceof mr;("mqtt"===t||"box"===t)&&o||"ntfy"===t&&!o||n.pub(i,e,"box"===t)}));else{const t=Rr.filter((e=>e.ok&&!(e instanceof mr))).sort(((e,t)=>e.rx+e.tx-(t.rx+t.tx)));t[0]&&t[0].pub(i,e,!1)}}let qr=null;function Dr(){clearTimeout(qr),qr=setTimeout((()=>{vr&&kl.length&&Ar({t:"box",l:kl.slice(-30)},"box")}),800)}async function Pr(e,t){if(!hr||!vr||e.length<29)return;let n;try{let t=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:e.slice(0,12)},hr,e.slice(12)));if(1===t[0]){if(!Lr)return;t=await $r(t.subarray(1),!0)}n=JSON.parse(Qi.decode(t))}catch(e){return}if(!n||"string"!=typeof n.from||n.from===Sr||Mr.has(n.mid))return;if(Mr.add(n.mid),Mr.size>1500&&Mr.clear(),n.to&&n.to!==Sr)return;const o="chat"===n.t&&n.m?+n.m.ts:Date.now();"bye"!==n.t&&"box"!==n.t&&Date.now()-o<6e4&&(Za=Date.now(),Ja=t||"m","n"===Ja?ei=Za:Xa=Za),n.v||xr||(xr=!0,Zl("⚠ У друга старая версия Fedophone — пусть откроет твою ссылку заново и нажмёт Ctrl+F5")),Tr=Tr.then((()=>vc(n,t))).catch((()=>{}))}const Rr=Ki.map((e=>new ur(e,Pr,Hr)));setInterval((()=>{const e=Rr.find((e=>e instanceof ur&&e.ok));e&&e.onl(),rr()}),3e4),setTimeout((()=>{const e=Rr.find((e=>e instanceof ur&&e.ok));e&&e.onl(),rr()}),4e3),setInterval(rr,15e3);const jr=[{d:"2026-11-17",t:"Связь стала устойчивее 📶",x:"Когда пинг начинает расти, демка и камера теперь сами сбавляют качество, чтобы голос и пинг оставались нормальными, а потом плавно возвращают картинку. Звук сам добавляет себе запас, если начинает подъедаться. Файлы во время звонка идут медленнее и не душат связь. И обновили рамки: лапки свисают сверху, ушки и рожки прямо на ободке, паутина вокруг аватарки, у катаны появился взмах."},{d:"2026-11-16",t:"Рамки 3.0 — теперь прямо на аватарке ✨",x:"Перерисовали 20 рамок: гирлянда из сердечек, большие кошачьи лапки, которые мнут аватарку, пушистые ушки прямо на голове, котик с усами, новая корона, ледяной ободок с сосульками, катана, венок из сладостей, королевская мантия, Чертёнок с крылышками, свечки-корона, Кактусы на дюне, Кристаллы, розовая Осьминожка на голове, переливающиеся пузыри, Музыка с пластинкой, сундук с сокровищами, Кинотеатр с хлопушкой и осенний венок. С цветочного венка теперь слетают листики."},{d:"2026-11-16",t:"Рамки 2.0 и новые значки 🐾",x:"Рамки стали богаче: белые кошачьи лапки, которые мнут аватарку, Паук на паутине, Катана со взмахом, Сокровища, Снеговик в шарфе на сугробе, Подарок с бантом, Кактусы в шляпе, Кинотеатр и осенняя ветка. Ушки и Музыка вернулись в любимом виде, а у Цветочного венка теперь шелестят листики. Значки у ника перерисованы в стиле Fedophone. И теперь можно удалить у всех любое сообщение в чате на двоих."},{d:"2026-11-16",t:"19 новых рамок 🎨",x:"Перерисовали рамки в стиле Fedophone: Клинок, Хром, Свечки, Паучок, Мантия, Монетки, Сердечки, Ушки, Попкорн, Кактус, Рожки, Пузырьки, Музыка, Листопад, Карамель, Осьминожка, Снеговик, Бабочки и Бантик. Любимые рамки остались как были. И починили анимации: окна и панели больше не «прилетают» из другого места."},{d:"2026-11-16",t:"Починили звонилку и iPhone 🔧",x:"Мелодия звонка больше не играет после ответа, а новогодняя доигрывает куплет целиком. На iPhone шапка больше не залезает под часы. Связь: ровные палочки и замочек — звонок зашифрован напрямую между вами, его не слышит никто, даже мы. Звуки в звонке — ровной сеткой. «Играет в…» теперь зелёным. ИИ-шумодав, цвета темы и исчезающие сообщения бесплатны для всех. В «Поддержке» можно написать создателю лично на почту."},{d:"2026-11-16",t:"Телефон стал удобным 📱",x:"На телефоне появился список твоих чатов, групп и каналов — больше не нужно заходить заново. Голосовое и кружок теперь на одной кнопке: нажми — переключить, удерживай — записать, отпусти — отправить. В шапке чата ⋯: поиск, очистить переписку у себя или у обоих, удалить только свои сообщения. Полоса «друг играет в Dota 2 · 27 мин» прямо в чате. Экран друга можно приближать двумя пальцами. Голос стал приходить быстрее."},{d:"2026-11-16",t:"Чат где удобно + новые приложения 💻📱",x:"Во время звонка чат можно поставить справа, снизу или слева — кнопка в шапке чата, а ширину тянешь мышкой за край. Вышло приложение для Windows 1.6.10: клавиатура при управлении мышью, кнопки больше не залипают, экран друга сам выскакивает в окошке, когда сворачиваешь Fedophone. И новое приложение для Android: файлы, клипы и записи сохраняются в «Загрузки», а крупный шрифт телефона больше не ломает экран."},{d:"2026-11-15",t:"Ивенты в управлении и настройки групп 🎮",x:"Когда друг играет за тебя, выбери ивент: «Эстафета» — пульт переходит каждую минуту, «Саботаж» — друг врывается на 5 секунд в любой момент, «Пополам» — друг целится мышью, а ты бегаешь на клавиатуре. У групп и каналов появились настройки (⚙ сверху): название, описание, аватарка и градиент. На телефоне звонок стал как FaceTime — друг на весь экран, ты в углу."},{d:"2026-11-15",t:"Любые файлы до 360 МБ и клипы со всеми 📎",x:"Скрепка теперь отправляет любые файлы — архивы, моды, документы — до 360 МБ, напрямую другу. Если связь оборвалась, файл докачается сам. Клипы (последние 30 секунд) и запись звонка теперь снимают всех: экран крупно и каждого из вас в плитке. И экран друга можно вынести в маленькое окно поверх всех — кнопка «Поверх всех»."},{d:"2026-11-15",t:"Кружки, рулетка и звук демки 🎬",x:"Кружки — короткие видеосообщения до 30 секунд: кнопка с кружком рядом с микрофоном. «Что посмотреть» в меню ⋯ во время звонка — общий список на двоих и рулетка, если не можете выбрать. И теперь друг слышит звук твоего экрана, когда ты его показываешь, — без эха своего голоса."},{d:"2026-11-15",t:"Подарок на старте — 350 монет 🎁",x:"До 1 декабря у каждого на счету будет 350 монет — бесплатно, просто за то, что ты с нами в самом начале. Трать их на рамки аватара. Зашёл — и они уже твои."},{d:"2026-11-15",t:"Новые рамки аватара 🎨",x:"Переделали рамки в едином мультяшном стиле: наушники, лава, призраки, светлячок, сакура, радуга, океан с китом, звёзды, яд, воздушные шарики, цветочный венок и лапки. Загляни в Настройки → Профиль."},{d:"2026-11-15",t:"Фитилёк и монеты 🔥🪙",x:"Нажми на фитилёк рядом с именем друга — теперь видно, сколько дней он горит. Пропустил день? Не страшно: 5 восстановлений в месяц не дадут ему погаснуть. Монеты: +1 за вход каждый день, +5 за 30 минут звонка, +3 за победу в игре. На них можно купить рамки радуга, яд, звёзды, пиксельные сердечки и океан."},{d:"2026-11-15",t:"Точный онлайн 👀",x:"Счётчик «сейчас в Fedophone» стал честнее — твои вкладки и перезагрузки считаются один раз. Нажми на него, чтобы узнать подробнее."}];function Fr(){return jr.length?jr[0].d+jr[0].t:""}function Ir(){try{return localStorage.getItem("fp-news-seen")||""}catch(e){return""}}function Ur(){const e=document.querySelector("#railnews .nb");e&&(e.hidden=officialNewsMuted()||Ir()===Fr())}function Nr(){
+  if(e("newsmodal"))return;
+  try{localStorage.setItem("fp-news-seen",Fr())}catch{}
+  Ur();
+  const opener=document.activeElement,modal=document.createElement("div");
+  modal.id="newsmodal";modal.className="sheet";
+  modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
+  modal.setAttribute("aria-labelledby","fedophone-news-title");
+  const posts=jr.map((post,index)=>`<article class="newsp" id="fedophone-news-post-${index}" tabindex="-1">
+    <div class="newsh"><b>${ce(post.t)}</b><time datetime="${ce(post.d)}">${ce(post.d)}</time></div><p>${ce(post.x)}</p>
+  </article>`).join("");
+  modal.innerHTML=`<div class="sheetc"><button class="sx" type="button" aria-label="${ce(channelWords().close)}">×</button>
+    <h2 class="fedophone-news-heading"><button id="fedophone-news-title" type="button" aria-haspopup="dialog" aria-controls="channel-info">
+      <img src="icon-192.png" alt="" width="42" height="42"><span><span class="news-name">${ce(roomCopy("newsTitle"))}</span><small>${ce(channelWords().kind)}</small></span>
+    </button></h2>${posts}</div>`;
+  document.body.append(modal);
+  const close=()=>{modal.remove();opener?.focus()};
+  modal.querySelector(".sx").onclick=close;
+  modal.querySelector("#fedophone-news-title").onclick=openOfficialNewsInfo;
+  modal.onclick=event=>{if(event.target===modal)close()};
+  modal.onkeydown=event=>{if(event.key==="Escape"){event.preventDefault();close()}};
+  modal.querySelector("#fedophone-news-title").focus();
+}function Or(){if(document.getElementById("supmodal"))return;const e=[[X("Fedophone бесплатный?"),X("Да. Звонки, видео, чат и показ экрана — бесплатно. PLUS сейчас тоже бесплатен для всех, кто заходит сейчас.")],[X("Как получить монеты?"),X("Заходи каждый день (+1), звони друзьям (+5 за 30 минут), выигрывай в играх (+3 раз в 2 дня). На монеты берутся рамки и сезонные наборы.")],[X("Звонок не соединяется"),X("Подожди 10–20 секунд: связь ищет лучший путь. Если не вышло — переоткройте комнату оба и попробуйте снова. Проверка связи есть в настройках снизу.")],[X("Нашёл ошибку или есть идея"),X("Напиши нам в Telegram — отвечаем и чиним.")]],t=document.createElement("div");t.id="supmodal",t.className="sheet",t.innerHTML=`<div class="sheetc"><button class="sx" type="button">✕</button><h3>💬 ${ce(X("Поддержка Fedophone"))}</h3>`+e.map((([e,t])=>`<div class="newsp"><div class="newsh"><b>${ce(e)}</b></div><p>${ce(t)}</p></div>`)).join("")+`<div class="newsp"><div class="newsh"><b>${ce(X("Написать создателю лично"))}</b></div><p>${ce(X("Предложение, жалоба или просто спасибо — письмо читает сам создатель Fedophone, без ботов и шаблонов."))}</p><div class="srow"><a class="supmail" href="#">✉️ ${ce(X("Написать на почту"))}</a></div></div><div class="srow"><a href="https://t.me/fedophone" target="_blank" rel="noopener">${ce(X("Написать в Telegram"))}</a><a href="net.html" target="_blank">${ce(X("Проверка связи"))}</a></div></div>`,document.body.append(t);const n=()=>t.remove();t.querySelector(".sx").onclick=n,t.onclick=e=>{e.target===t&&n()};{const e=t.querySelector(".supmail");if(e)try{const t=(new TextDecoder).decode(Uint8Array.from(atob("bW9jLmxpYW1nQG5vaHBvZGVm"),(e=>e.charCodeAt(0))).reverse());e.href="mailto:"+t+"?subject="+encodeURIComponent("Fedophone"),e.title=t}catch(e){}}}["railnews","ab-news"].forEach((t=>{const n=e(t);n&&(n.onclick=Nr)})),["railhelp","ab-support"].forEach((t=>{const n=e(t);n&&(n.onclick=Or)})),setTimeout(Ur,1500),Rr.push(new mr(Pr,Hr));const _r=Rr[Rr.length-1];setTimeout(Hr,1e4);const Br=Date.now();function fedoSignalReady(transport){
   return transport.ok&&transport.ws?.readyState===1&&
     (!(transport instanceof mr)||Date.now()>=transport.blockedUntil);
 }
@@ -2438,14 +2464,37 @@ function Jg(playing,seekPosition){
   function allowedToInterrupt(message) {
     return !(Va || im.on) || confirm(X(message));
   }
-  function applyWebUpdate() {
-    if (!allowedToInterrupt("Сейчас идёт звонок. Перезагрузить интерфейс?")) return;
-    if (ty) {
-      // Electron's cached site bridge passes through requests with a t parameter.
-      const url = new URL(location.href);
-      url.searchParams.set("t", String(Date.now()));
+  let webUpdateBusy = false;
+  async function applyWebUpdate() {
+    if (webUpdateBusy || !webRelease || !allowedToInterrupt("Сейчас идёт звонок. Перезагрузить интерфейс?")) return;
+    const target = webRelease;
+    const url = new URL(location.href);
+    // The t parameter bypasses the Windows site's local HTML cache.
+    url.searchParams.set("t", String(Date.now()));
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 12000);
+    webUpdateBusy = aboutUpdate.disabled = toastUpdate.disabled = true;
+    try {
+      const response = await fetch(url.href, {cache:"no-store", credentials:"same-origin", redirect:"error", signal:controller.signal});
+      if (!response.ok) throw new Error("Update page unavailable");
+      const bytes = await response.arrayBuffer();
+      const html = new TextDecoder().decode(bytes);
+      const build = /id="ab-site">(v[0-9]+)<\//.exec(html)?.[1];
+      if (build !== "v" + target.version || !/<\/html>\s*$/i.test(html)) throw new Error("Update page version mismatch");
+      if (target.html_sha256) {
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+        const sha256 = Array.from(digest, value => value.toString(16).padStart(2, "0")).join("");
+        if (sha256 !== target.html_sha256) throw new Error("Update page checksum mismatch");
+      }
       location.replace(url.href);
-    } else location.reload();
+    } catch (error) {
+      const message = roomCopy("updateUnavailable");
+      e("ab-ut").textContent = message;
+      if (toastRelease?.channel === "web") setToastStatus(message);
+    } finally {
+      clearTimeout(deadline);
+      webUpdateBusy = aboutUpdate.disabled = toastUpdate.disabled = false;
+    }
   }
   function setToastStatus(message) {
     e("ustate").textContent = message;
@@ -2475,14 +2524,14 @@ function Jg(playing,seekPosition){
     }
     const changed = !toastRelease || toastRelease.channel !== release.channel || toastRelease.version !== release.version;
     toastRelease = release;
-    e("uver").textContent = release.channel === "web" ? ee("Интерфейс {v}", {v:label(release)}) : "Fedophone " + label(release);
+    e("uver").textContent = release.channel === "web" ? "Fedophone" : "Fedophone " + label(release);
     const notes = p.lang === "ru" || !Array.isArray(release.notes_en) || !release.notes_en.length ? release.notes : release.notes_en;
-    e("unotes").replaceChildren(...(Array.isArray(notes) ? notes.filter(note => typeof note === "string").slice(0, 6).map(note => {
+    e("unotes").replaceChildren(...(release.details !== false && Array.isArray(notes) ? notes.filter(note => typeof note === "string").slice(0, 6).map(note => {
       const item = document.createElement("li");
       item.textContent = note;
       return item;
     }) : []));
-    toastUpdate.textContent = X(release.manual ? "Скачать установщик" : "Обновить");
+    toastUpdate.textContent = release.channel === "web" ? roomCopy("updateAction") : X(release.manual ? "Скачать установщик" : "Обновить");
     toastLater.textContent = X("Не сейчас");
     if (changed) setToastStatus("");
     toast.hidden = false;
@@ -2585,7 +2634,7 @@ function Jg(playing,seekPosition){
   nativeUpdate.onclick = applyDesktopUpdate;
   check.onclick = () => refreshRelease(true);
   toastUpdate.onclick = () => {
-    if (toastRelease?.channel === "web") applyWebUpdate();
+    if (toastRelease?.channel === "web") return applyWebUpdate();
     else applyDesktopUpdate();
   };
   toastLater.onclick = () => {
@@ -3314,6 +3363,31 @@ function Ay(){zi(!0),e("welcome").classList.add("gone"),e("nick").value=p.nick,U
 #channel-info-permissions summary,#room-media-summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-weight:650}
 .channel-role-info{display:grid;gap:4px;padding-block:7px}
 #channel-info .channel-role-info p{color:var(--muted);font-size:.875rem}
+#rname[role=button],#ghero[role=button]{cursor:pointer}
+#rname[role=button]{align-content:center;min-height:44px}
+:is(#rname,#ghero)[role=button]:focus-visible,.fedophone-news-heading button:focus-visible{
+ outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.fedophone-news-heading{margin:0 44px 12px 0;font-size:1rem}
+.fedophone-news-heading button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;
+ padding:3px 8px;border:0;border-radius:14px;background:var(--bg3);color:var(--text);font:inherit;text-align:start;cursor:pointer}
+.fedophone-news-heading img{flex:none;border-radius:10px}
+.fedophone-news-heading small{display:block;color:var(--muted);font-size:.8125rem;font-weight:500;line-height:1.3}
+.fedophone-news-heading .news-name{display:block;font-weight:650;line-height:1.3}
+#newsmodal .newsh b{font-size:.9375rem;font-weight:650;line-height:1.3}
+#channel-info.official-news-info #room-notice-options[hidden]{display:none}
+#channel-info-avatar img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+#channel-info #room-info-invite{width:auto;min-width:132px;border-radius:15px}
+#room-info-mute{width:124px;max-width:100%;border-radius:15px}
+#channel-info :is(#channel-info-close,#channel-info-settings){box-sizing:border-box;width:44px;height:44px;border-radius:15px}
+#channel-info>header{grid-template-columns:44px minmax(0,1fr) 44px}
+#channel-info>header.can-edit{grid-template-columns:44px minmax(0,1fr) 44px 44px}
+@media (max-width:520px){
+ #channel-info>header{grid-template-columns:40px minmax(0,1fr) 44px}
+ #channel-info>header.can-edit{grid-template-columns:40px minmax(0,1fr) 44px 44px}
+}
+#channel-info #channel-info-description{font-size:.925rem;line-height:1.45}
+#channel-info #room-info-notice-label,#channel-info #channel-info-management-label{font-size:.925rem;font-weight:650}
+#channel-info #room-invite-actions input{font-size:clamp(.875rem,2.1vw,1rem);text-overflow:ellipsis}
 #room-media-filters,#room-media-kinds{display:flex;align-items:center;gap:3px;margin:0 0 6px}
 #room-media-filters{padding:2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}
 #room-media-kinds{flex-wrap:wrap}
@@ -3348,6 +3422,7 @@ function Ay(){zi(!0),e("welcome").classList.add("gone"),e("nick").value=p.nick,U
 #room-media-results[data-layout=gallery] .room-content-visual{width:100%;height:auto;aspect-ratio:1;border:0;border-radius:inherit}
 #room-media-results[data-layout=gallery] .room-content-item{aspect-ratio:1}
 #room-media-results[data-layout=gallery] .room-content-visual img{object-fit:cover;object-position:center}
+#room-media-results[data-layout=gallery] [data-kind=sticker] img{object-fit:contain;padding:7px;box-sizing:border-box}
 #room-media-results[data-layout=gallery] .room-content-item:not([data-kind=video]) img+svg{display:none}
 #room-media-results[data-layout=gallery] [data-kind=video] .room-content-visual img+svg{position:absolute;inset:auto 8px 8px auto}
 #room-media-results[data-layout=gallery] .room-content-item:has(.room-content-caption) .room-content-visual img+svg{inset-block-end:36px}
@@ -3466,7 +3541,7 @@ body.gameperf #wcity,body.gameperf #wsnow,body.gameperf #wgar,body.gameperf #vfx
     <button type="button" class="ib" id="channel-info-close" autofocus><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </header>
   <p id="channel-info-description" hidden></p>
-  <div id="channel-info-facts" hidden><span id="channel-info-visibility"></span><span id="channel-info-count" role="status"></span></div>
+  <div id="channel-info-facts" hidden><span id="channel-info-visibility"></span></div>
   <div id="room-invite-actions" hidden>
     <button type="button" id="room-info-invite" class="room-primary" hidden><svg aria-hidden="true"><use href="#i-copy"/></svg><span></span></button>
     <input class="in room-invite-fallback" readonly hidden>
@@ -3591,6 +3666,15 @@ const channelPanelCopy={
   tabLinks:["Ссылки","Links","Liens","Links","Enlaces","Посилання"],
   tabMusic:["Музыка","Music","Musique","Musik","Música","Музика"],
   tabVoice:["Голосовые","Voice","Vocaux","Sprache","Voz","Голосові"],
+  tabStickers:["Стикеры","Stickers","Stickers","Sticker","Stickers","Стікери"],
+  aboutVersion:["Версия","Version","Version","Version","Versión","Версія"],
+  aboutBuild:["Сборка","Build","Compilation","Build","Compilación","Збірка"],
+  aboutTechnical:["Технические сведения","Technical details","Détails techniques","Technische Details","Detalles técnicos","Технічні відомості"],
+  newsTitle:["Новости Fedophone","Fedophone News","Actualités Fedophone","Fedophone-News","Noticias de Fedophone","Новини Fedophone"],
+  updateAction:["Обновить Fedophone","Update Fedophone","Mettre à jour Fedophone","Fedophone aktualisieren","Actualizar Fedophone","Оновити Fedophone"],
+  updateUnavailable:["Не удалось загрузить обновление. Попробуй позже.","Could not load the update. Try again later.","Impossible de charger la mise à jour. Réessaie plus tard.","Update konnte nicht geladen werden. Versuche es später erneut.","No se pudo cargar la actualización. Inténtalo más tarde.","Не вдалося завантажити оновлення. Спробуй пізніше."],
+  newsDescription:["Новости и обновления Fedophone.","Fedophone news and updates.","Actualités et mises à jour de Fedophone.","Neuigkeiten und Updates von Fedophone.","Noticias y actualizaciones de Fedophone.","Новини й оновлення Fedophone."],
+  newsIndicator:["Индикатор новостей на устройстве","News indicator on this device","Indicateur d’actualités sur cet appareil","Neuigkeiten-Anzeige auf diesem Gerät","Indicador de noticias en este dispositivo","Індикатор новин на цьому пристрої"],
   photo:["Фото","Photo","Photo","Foto","Foto","Фото"],
   video:["Видео","Video","Vidéo","Video","Vídeo","Відео"],
   circle:["Видеокружок","Video note","Message vidéo","Videonachricht","Mensaje de vídeo","Відеокружечок"],
@@ -3611,10 +3695,7 @@ const channelPanelCopy={
   ownerRights:["Редактирует канал, приглашает участников, публикует посты и истории.","Edits the channel, invites members, and publishes posts and stories.","Modifie la chaîne, invite des membres et publie des messages et des stories.","Bearbeitet den Kanal, lädt Mitglieder ein und veröffentlicht Beiträge und Storys.","Edita el canal, invita miembros y publica mensajes e historias.","Редагує канал, запрошує учасників і публікує дописи та історії."],
   admins:["Администраторы","Administrators","Administrateurs","Administratoren","Administradores","Адміністратори"],
   adminsUnavailable:["Назначение администраторов пока недоступно.","Administrator assignment is not available yet.","La nomination d’administrateurs n’est pas encore disponible.","Administratoren können noch nicht ernannt werden.","Todavía no se pueden nombrar administradores.","Призначення адміністраторів поки недоступне."],
-  connectedOne:["{n} подключение сейчас","{n} active connection","{n} connexion active","{n} aktive Verbindung","{n} conexión activa","Зараз {n} підключення"],
-  connectedFew:["{n} подключения сейчас","{n} active connections","{n} connexions actives","{n} aktive Verbindungen","{n} conexiones activas","Зараз {n} підключення"],
-  connectedMany:["{n} подключений сейчас","{n} active connections","{n} connexions actives","{n} aktive Verbindungen","{n} conexiones activas","Зараз {n} підключень"],
-  knownProfiles:["Профили на связи","Profiles online","Profils en ligne","Profile online","Perfiles en línea","Профілі на зв’язку"],
+  knownProfiles:["Участники","Members","Membres","Mitglieder","Miembros","Учасники"],
   name:["Название","Name","Nom","Name","Nombre","Назва"],
   description:["Описание","Description","Description","Beschreibung","Descripción","Опис"],
   channelDescription:["О чём канал","About the channel","À propos de la chaîne","Über den Kanal","Acerca del canal","Про що канал"],
@@ -3685,7 +3766,14 @@ function buildRoomNoticeModes(){
   }
 }
 function renderRoomMute(){
-  const {mode,until}=roomNoticePreference(),button=e("room-info-mute");
+  const button=e("room-info-mute");
+  if(officialNewsInfo){
+    const enabled=!officialNewsMuted();
+    button.firstElementChild.textContent=roomCopy(enabled?"noticesOn":"noticesOff");
+    button.setAttribute("aria-checked",String(enabled));
+    return;
+  }
+  const {mode,until}=roomNoticePreference();
   const enabled=mode==="all"||mode==="quiet";
   const label=roomCopy(mode==="quiet"?"noticesQuiet":enabled?"noticesOn":"noticesOff");
   if(button.firstElementChild.textContent!==label)button.firstElementChild.textContent=label;
@@ -3732,14 +3820,35 @@ function roomMediaCategory(file){
 }
 const roomContentTabs=[
   ["media","tabMedia"],["file","tabFiles"],["link","tabLinks"],
-  ["music","tabMusic"],["gif",null],["voice","tabVoice"]
+  ["music","tabMusic"],["gif",null],["sticker","tabStickers"],["voice","tabVoice"]
 ];
-let roomMediaFilter="media",roomMediaKind="all";
+let roomMediaFilter="media",roomMediaKind="all",officialNewsInfo=false;
+const officialNewsUrl="https://fedophone.pages.dev/?channel=fedophone";
+function officialNewsMuted(){
+  try{return localStorage.getItem("fp-news-muted")==="1"}catch{return false}
+}
+function toggleOfficialNewsMute(){
+  try{localStorage.setItem("fp-news-muted",officialNewsMuted()?"0":"1")}catch{return}
+  Ur();renderRoomMute();
+}
+async function copyOfficialNewsLink(){
+  const host=e("room-invite-actions");
+  let copied=false;
+  try{await navigator.clipboard.writeText(officialNewsUrl);copied=true}catch{}
+  if(!officialNewsInfo||!e("channel-info").open)return;
+  const status=host.querySelector(".room-invite-feedback");
+  status.textContent=roomCopy(copied?"inviteCopied":"inviteFallback");status.hidden=false;
+  if(!copied){
+    const input=host.querySelector("input");input.hidden=false;input.focus();input.select();
+  }
+}
 function roomContentEntries(tab){
   const entries=[],seen=new Set(),now=Date.now();
-  for(let index=kl.length-1;index>=0&&(entries.length<60||tab!=="link");index--){
-    const message=kl[index];
-    if(!messageAllowedInRoom(message)||message.x&&message.x<=now)continue;
+  if(officialNewsInfo&&tab!=="link")return entries;
+  const messages=officialNewsInfo?jr.map((post,index)=>({id:"fedophone-news-post-"+index,t:post.x})).reverse():kl;
+  for(let index=messages.length-1;index>=0&&(entries.length<60||tab!=="link");index--){
+    const message=messages[index];
+    if(!officialNewsInfo&&(!messageAllowedInRoom(message)||message.x&&message.x<=now))continue;
     if(tab==="link"){
       const links=(message.t||"").match(/https?:\/\/[^\s<>"'«»]+/gi)||[];
       for(const token of links){
@@ -3759,6 +3868,14 @@ function roomContentEntries(tab){
       entries.push({key:message.id,title:roomCopy(message.v.c?"circle":"voice"),kind:message.v.c?"video":"voice",message});
       continue;
     }
+    if(tab==="sticker"){
+      const preview=message.cs?Ee(message.cs,40000):message.k&&le.has(message.k)?le.still(message.k):"";
+      const identity=message.k||preview;
+      if(preview&&!seen.has(identity)){
+        seen.add(identity);entries.push({key:message.id,title:roomCopy("tabStickers"),kind:"sticker",message});
+      }
+      continue;
+    }
     if(!message.f)continue;
     const category=roomMediaCategory(message.f);
     if(tab==="media"?(!["photo","video"].includes(category)||roomMediaKind!=="all"&&roomMediaKind!==category):category!==tab)continue;
@@ -3767,6 +3884,13 @@ function roomContentEntries(tab){
   return entries;
 }
 function showRoomContentMessage(id){
+  if(officialNewsInfo){
+    e("channel-info").close();
+    Nr();
+    const post=e(id);
+    post?.scrollIntoView({block:"nearest"});post?.focus({preventScroll:true});
+    return;
+  }
   const message=kl.find(item=>item.id===id);
   if(!vr||!messageAllowedInRoom(message)||message.x&&message.x<=Date.now()){renderRoomMedia();return;}
   if(message.story){
@@ -3885,7 +4009,7 @@ function renderRoomMediaKinds(){
 function roomContentGlyph(kind){
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
   svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");
-  const symbol={photo:"img",video:"cam",gif:"img",voice:"mic",music:"head"}[kind];
+  const symbol={photo:"img",video:"cam",gif:"img",voice:"mic",music:"head",sticker:"smile"}[kind];
   if(symbol){
     const use=document.createElementNS(svg.namespaceURI,"use");
     use.setAttribute("href","#i-"+symbol);svg.append(use);return svg;
@@ -3897,6 +4021,7 @@ function roomContentGlyph(kind){
   svg.append(path);return svg;
 }
 function roomGalleryPreview(message,kind){
+  if(kind==="sticker")return message.cs?Ee(message.cs,40000):le.still(message.k);
   if(kind!=="photo"&&kind!=="video"&&kind!=="gif")return "";
   const cached=kind!=="video"&&(gf.get(message.id)||storyMediaRequests.get(message.id)?.url);
   return cached||Ee(message.f?.th,16000)||"";
@@ -3953,7 +4078,7 @@ function observeRoomPhoto(visual,message){
 function renderRoomMedia(){
   if(!e("room-info-media").open)return;
   const results=e("room-media-results"), focused=results.contains(document.activeElement)?document.activeElement.dataset.entryKey:null;
-  const gallery=roomMediaFilter==="media"||roomMediaFilter==="gif";
+  const gallery=["media","gif","sticker"].includes(roomMediaFilter);
   const entries=roomContentEntries(roomMediaFilter).map(entry=>({...entry,preview:gallery?roomGalleryPreview(entry.message,entry.kind):""}));
   results.dataset.layout=!entries.length?"list":gallery?"gallery":
     ["file","music"].includes(roomMediaFilter)?"files":"list";
@@ -3988,7 +4113,7 @@ function renderRoomMedia(){
         const label=document.createElement("span");label.className="room-content-caption";
         label.textContent=caption;button.append(label);
       }
-      button.onclick=()=>openRoomMediaViewer(message.id);
+      button.onclick=()=>kind==="sticker"?showRoomContentMessage(message.id):openRoomMediaViewer(message.id);
     }else{
       const file=kind==="file"||kind==="music";
       copy.className="room-content-copy";name.textContent=title;
@@ -4195,7 +4320,7 @@ function activeChannelStories(){
 
 function updateChannelStories(){
   const dialog=e("channel-info");
-  if(!dialog||d?.k!=="c")return;
+  if(!dialog||officialNewsInfo||d?.k!=="c")return;
   const stories=activeChannelStories();
   e("cav").classList.toggle("channel-stories-indicator",stories.length>0);
   if(!dialog.open){
@@ -4267,7 +4392,7 @@ function updateChannelStories(){
 function renderChannelHeader(){
   const words=channelWords();
   const owner=d.o===p.uid;
-  const badge=words.kind+(owner?" · "+words.owner:"");
+  const badge=owner?words.owner:words.kind;
   document.body.classList.add("channel-room");
   document.body.classList.toggle("channel-reader",!owner);
   prepareRoomHeader(words.about);
@@ -4277,14 +4402,14 @@ function renderChannelHeader(){
   if(cover)avatar.style.background=cover;
   avatar.querySelector("i")?.remove();
   if(e("cname").textContent!==d.n)e("cname").textContent=d.n;
-  const headerDetail=badge+" · "+channelCountText();
-  if(e("cstat").textContent!==headerDetail)e("cstat").textContent=headerDetail;
+  if(e("cstat").textContent!==badge)e("cstat").textContent=badge;
   if(e("rname").textContent!==d.n)e("rname").textContent=d.n;
   e("gsetbtn").hidden=!owner;
   e("cform").classList.toggle("ro",!owner);
   e("cin").disabled=!owner;
   e("cin").placeholder=roomCopy(owner?"writeHere":"ownerPosts");
   nm();
+  prepareRoomTitle(e("ghero"));
   updateChannelStories();
   updateRoomPeople();
 }
@@ -4295,7 +4420,15 @@ function prepareRoomHeader(label){
   header.setAttribute("role","button");
   header.tabIndex=0;
   header.setAttribute("aria-haspopup","dialog");
-  header.setAttribute("aria-label",label+" · "+d.n);
+  header.setAttribute("aria-label",label+", "+d.n);
+  prepareRoomTitle(e("rname"));
+}
+function prepareRoomTitle(title){
+  if(!title)return;
+  title.tabIndex=0;
+  title.setAttribute("role","button");
+  title.setAttribute("aria-haspopup","dialog");
+  title.setAttribute("aria-controls","channel-info");
 }
 
 function roomMayInvite(){
@@ -4322,18 +4455,6 @@ async function copyRoomInvite(host){
     input.value=url.href;input.hidden=false;input.focus();input.select();
   }
 }
-function channelConnections(){
-  if(d?.k!=="c")return 0;
-  const cutoff=Date.now()-30000;
-  const known=new Set([...Jf.values()].filter(person=>person.uid&&person.uid!==p.uid&&person.t>=cutoff&&person.pres!=="inv").map(person=>person.uid));
-  return known.size+Number(Gd()!=="inv");
-}
-function channelCountText(){
-  const count=channelConnections();
-  const locale=channelLocales.includes(p.lang)?p.lang:"en";
-  const plural=new Intl.PluralRules(locale).select(count);
-  return roomCopyNumber(plural==="one"?"connectedOne":plural==="few"?"connectedFew":"connectedMany",count);
-}
 function roomPeopleWords(){
   const copy={
     ru:["О группе","Сейчас на связи","Владелец","Профиль участника"],
@@ -4348,15 +4469,11 @@ function roomPeopleWords(){
 
 function updateRoomPeople(){
   const dialog=e("channel-info");
-  if(!dialog?.open||!d)return;
+  if(!dialog?.open||!d||officialNewsInfo)return;
   renderRoomMute();
   const invite=e("room-info-invite"),inviteHost=e("room-invite-actions");
   invite.hidden=!roomMayInvite();inviteHost.hidden=invite.hidden;
   if(invite.hidden)clearRoomInviteFeedback(inviteHost);
-  if(d.k==="c"){
-    const count=e("channel-info-count"),text=channelCountText();
-    if(count.textContent!==text)count.textContent=text;
-  }
   const visible=d.k==="g"||d.o===p.uid;
   const section=e("room-info-people"), list=e("room-info-members"), profile=e("room-info-profile");
   section.hidden=!visible;
@@ -4369,7 +4486,7 @@ function updateRoomPeople(){
   const now=Date.now();
   const self={...qe(),uid:p.uid};
   const people=[self,...[...Jf.values()].filter(person=>now-person.t<3e4&&person.pres!=="inv"&&person.uid!==p.uid)];
-  e("room-info-members-toggle").textContent=(d.k==="c"?roomCopy("knownProfiles"):connected)+" · "+new Intl.NumberFormat(channelLocales.includes(p.lang)?p.lang:"en").format(people.length);
+  e("room-info-members-toggle").textContent=d.k==="c"?roomCopy("knownProfiles"):connected+" · "+new Intl.NumberFormat(channelLocales.includes(p.lang)?p.lang:"en").format(people.length);
   const key=JSON.stringify([gr,p.lang,d.o,people.map(person=>[person.uid,person.nick,person.avc,person.deco,person.img,person.cst])]);
   if(list.dataset.members===key)return;
   list.dataset.members=key;
@@ -4380,7 +4497,7 @@ function updateRoomPeople(){
     const avatar=document.createElement("div");
     avatar.className="av";avatar.setAttribute("aria-hidden","true");De(avatar,person);
     const label=document.createElement("span");
-    label.textContent=person.nick+(person.uid===d.o?" · "+owner:"");
+    label.textContent=person.nick+(person.uid===d.o?" ("+owner+")":"");
     row.append(avatar,label);
     row.onclick=()=>{
       const current=e("channel-info");
@@ -4399,7 +4516,9 @@ function updateRoomPeople(){
 }
 
 function renderRoomInfoText(){
+  if(officialNewsInfo){renderOfficialNewsInfo();return}
   if(!d)return;
+  e("room-notice-options").hidden=false;
   const words=channelWords();
   e("channel-info-title").textContent=d.n;
   const isChannel=d.k==="c";
@@ -4430,13 +4549,47 @@ function renderRoomInfoText(){
   invite.hidden=!roomMayInvite();e("room-invite-actions").hidden=invite.hidden;
   e("room-invite-actions").querySelector("input").setAttribute("aria-label",roomCopy("inviteLink"));
 }
+function renderOfficialNewsInfo(){
+  const words=channelWords(),avatar=e("channel-info-avatar");
+  e("channel-info-title").textContent=roomCopy("newsTitle");
+  e("channel-info-type").textContent=words.kind;
+  avatar.replaceChildren(Object.assign(document.createElement("img"),{src:"icon-192.png",alt:""}));
+  avatar.style.background="";
+  e("channel-info-title").parentElement.parentElement.classList.remove("can-edit");
+  e("channel-info-close").setAttribute("aria-label",words.close);
+  const description=e("channel-info-description");
+  description.textContent=roomCopy("newsDescription");description.hidden=false;
+  for(const id of ["channel-info-settings","channel-info-management","channel-info-facts","room-info-people",
+    "channel-stories-section","room-notice-options"])e(id).hidden=true;
+  const invite=e("room-info-invite"),host=e("room-invite-actions");
+  host.hidden=invite.hidden=false;
+  invite.querySelector("span").textContent=roomCopy("inviteCopy");
+  const field=host.querySelector("input");
+  field.value=officialNewsUrl;field.hidden=false;field.setAttribute("aria-label",roomCopy("inviteLink"));
+  e("room-info-notice-label").textContent=roomCopy("notifications");
+  e("room-info-notice-device").textContent=roomCopy("newsIndicator");
+  renderRoomMute();
+  e("room-media-summary").textContent=roomCopy("sharedContent");
+  buildRoomContentTabs(roomMediaFilter);
+}
+function openOfficialNewsInfo(){
+  const dialog=e("channel-info");
+  if(dialog.open)return;
+  officialNewsInfo=true;dialog.classList.add("official-news-info");
+  roomMediaFilter="media";roomMediaKind="all";
+  clearRoomInviteFeedback(e("room-invite-actions"));
+  delete e("room-media-results").dataset.contentKey;
+  e("room-info-media").open=true;
+  renderRoomInfoText();dialog.showModal();dialog.scrollTop=0;renderRoomMedia();
+}
 function openChannelInfo(){
   if(!d)return;
   const dialog=e("channel-info");
   if(!dialog||dialog.open)return;
+  officialNewsInfo=false;dialog.classList.remove("official-news-info");
   e("channel-story-status").hidden=true;
   e("channel-story-form").reset();
-  e("room-info-media").open=false;roomMediaFilter="media";roomMediaKind="all";
+  e("room-info-media").open=true;roomMediaFilter="media";roomMediaKind="all";
   delete e("room-media-results").dataset.contentKey;
   e("channel-info-permissions").open=false;
   e("room-notice-options").open=false;
@@ -4446,6 +4599,7 @@ function openChannelInfo(){
   e("room-info-members").hidden=true;
   e("room-info-members-toggle").setAttribute("aria-expanded","false");
   dialog.showModal();
+  dialog.scrollTop=0;renderRoomMedia();
   if(d.k==="c")updateChannelStories();
   updateRoomPeople();
 }
@@ -4464,14 +4618,25 @@ function openChannelInfo(){
     event.stopPropagation();
     openChannelInfo();
   });
+  const handleRoomTitle=event=>{
+    if(!d||event.type==="keydown"&&!["Enter"," "].includes(event.key))return;
+    if(event.type==="keydown")event.preventDefault();
+    event.stopPropagation();openChannelInfo();
+  };
+  for(const type of ["click","keydown"]){
+    e("rname").addEventListener(type,handleRoomTitle);
+    e("app").querySelector(".side .chan").addEventListener(type,event=>{
+      if(event.target.closest("#ghero"))handleRoomTitle(event);
+    });
+  }
   e("channel-info-close").onclick=()=>dialog.close();
   e("channel-info-settings").onclick=()=>{
-    if(!d||d.o!==p.uid)return;
+    if(officialNewsInfo||!d||d.o!==p.uid)return;
     dialog.close();
     om(true);
   };
-  e("room-info-invite").onclick=()=>copyRoomInvite(e("room-invite-actions"));
-  e("room-info-mute").onclick=()=>setRoomNoticeMode(roomNotificationsMuted()?"all":"off");
+  e("room-info-invite").onclick=()=>officialNewsInfo?copyOfficialNewsLink():copyRoomInvite(e("room-invite-actions"));
+  e("room-info-mute").onclick=()=>officialNewsInfo?toggleOfficialNewsMute():setRoomNoticeMode(roomNotificationsMuted()?"all":"off");
   e("room-info-members-toggle").onclick=()=>{
     const list=e("room-info-members");
     list.hidden=!list.hidden;
@@ -4488,11 +4653,11 @@ function openChannelInfo(){
     const area=event.currentTarget;
     if(!area.open||!dialog.open){clearRoomPreviewBatch();delete e("room-media-results").dataset.contentKey;return;}
     renderRoomMedia();
-    area.scrollIntoView({block:matchMedia("(max-width:520px)").matches?"start":"nearest"});
   });
   e("channel-story-form").onsubmit=publishChannelStory;
   dialog.addEventListener("close",()=>{
     if(!dialog.open){
+      officialNewsInfo=false;dialog.classList.remove("official-news-info");
       storyUpload?.abort();
       clearRoomPreviewBatch();
       releaseStoryMedia();
@@ -4503,12 +4668,21 @@ function openChannelInfo(){
     if(vr)openLinkedStory();
     else restoreStoryRoom();
   });
-  setTimeout(restoreStoryRoom,0);
+  setTimeout(()=>{
+    if(new URLSearchParams(location.search).get("channel")==="fedophone"){Nr();openOfficialNewsInfo()}
+    else restoreStoryRoom();
+  },0);
   const localizeLogin=()=>{
     const words=channelWords();
     e("wlogin-label").textContent=words.login;
     e("llogin-label").textContent=words.login;
     e("wdisplay-label").textContent=words.nick;
+    e("about-version-label").textContent=roomCopy("aboutVersion");
+    e("about-build-label").textContent=roomCopy("aboutBuild");
+    e("about-technical-label").textContent=roomCopy("aboutTechnical");
+    e("railnews").title=roomCopy("newsTitle");
+    e("ab-news").querySelector("span").textContent=roomCopy("newsTitle");
+    e("ab-go").textContent=roomCopy("updateAction");
   };
   localizeLogin();
   new MutationObserver(()=>{

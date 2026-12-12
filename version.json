@@ -25,18 +25,21 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "103",
+    "version": "104",
     "notes": [
-      "В карточке канала появились отдельные вкладки для медиа, файлов, ссылок, музыки, GIF и голосовых.",
-      "Квадратные превью заполняют плитки. По нажатию открывается полный исходник.",
-      "Описание и приглашение собраны в карточке. Уведомления можно настроить на этом устройстве.",
-      "Владелец открывает редактирование карандашом. Подписчикам показывается число активных подключений."
+      "Название встроенной ленты «Новости Fedophone» открывает её карточку.",
+      "Название комнаты в боковой колонке тоже открывает карточку. В общих материалах появилась вкладка стикеров.",
+      "Публичная ссылка на канал Fedophone и настройка индикатора новостей доступны из карточки.",
+      "В карточках больше нет счётчика подключений."
     ],
     "notes_en": [
-      "Channel info has separate tabs for media, files, links, music, GIFs and voice messages.",
-      "Photos and videos fill square tiles. Open a tile to see the full original.",
-      "Channel info groups the description and invite. Notification preferences are set on the device.",
-      "Owners can edit via the pencil. Readers see the count of active connections."
-    ]
+      "The Fedophone News title opens its information card.",
+      "Room titles in the sidebar open room info. Shared content now includes stickers.",
+      "Copy the public link and adjust the news indicator from the Fedophone channel card.",
+      "Channel cards no longer show connection counts."
+    ],
+    "html_sha256": "b570f56277bb0f92a87464482ad7232c15b24198df8d5f2f2ad24f8c0475bd64",
+    "details": false,
+    "date": "2026-12-12"
   }
 }

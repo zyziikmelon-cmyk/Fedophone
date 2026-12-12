@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
+import {createHash, webcrypto} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import vm from 'node:vm';
@@ -26,7 +26,7 @@ function setup(options = {}) {
   const window = {open:(...args) => opens.push(args)};
   const fake = vm.createContext({
     window, e:node, p:settings, Va:false, im:{on:false}, ty:options.desktop || null,
-    URL, AbortController, X:key => key, ee:(key, values) => key.replace(/\{([a-z])\}/g, (_, name) => values[name]),
+    URL, AbortController, TextDecoder, crypto:webcrypto, roomCopy:key => key, X:key => key, ee:(key, values) => key.replace(/\{([a-z])\}/g, (_, name) => values[name]),
     document:{
       body:{classList:{contains: key => key === 'inapp' && !!options.installed}},
       createElement:() => ({}), addEventListener() {}
@@ -43,12 +43,15 @@ function setup(options = {}) {
   });
   vm.runInContext(script, fake);
   const respond = (data, ok = true) => requests.at(-1).resolve({ok,json:async () => data});
-  return {node, settings, fake, requests, reloads, prompts, opens, storage, respond, check:() => window.fedoSiteUpdated()};
+  const deliverHtml = (version, html = `<html><small id="ab-site">v${version}</small></html>`) =>
+    requests.at(-1).resolve({ok:true,arrayBuffer:async () => Buffer.from(html)});
+  return {deliverHtml, node, settings, fake, requests, reloads, prompts, opens, storage, respond, check:() => window.fedoSiteUpdated()};
 }
 
 test('release manifest, rendered interface and service worker agree on the web build', () => {
   assert.equal(installed, manifest.web.version);
   assert(installed > 97);
+  assert.equal(createHash('sha256').update(read('index.html')).digest('hex'), manifest.web.html_sha256);
   assert.equal(/fedophone-v(\d+)/.exec(read('sw.js').toString())[1], installed);
   const nativeName = new URL(manifest.app.url).pathname.split('/').pop();
   for (const [name, artifact] of [['Fedophone-Setup-x64.exe', manifest], [nativeName, manifest.app]]) {
@@ -95,7 +98,7 @@ test('an installed app can defer newer web builds without hiding the About actio
   app.respond(release);
   await pending;
   assert.equal(app.node('upd').hidden, false);
-  assert.equal(app.node('uver').textContent, 'Интерфейс v' + next);
+  assert.equal(app.node('uver').textContent, 'Fedophone');
   assert.equal(app.node('unotes').children[0].textContent, '<b>Literal note</b>');
   app.node('ulater').onclick();
   assert.equal(app.node('upd').hidden, true);
@@ -110,8 +113,11 @@ test('an installed app can defer newer web builds without hiding the About actio
   assert.equal(app.prompts.length, 1);
   assert.equal(app.reloads.length, 0);
   app.fake.im.on = false;
-  app.node('ab-go').onclick();
-  assert.deepEqual(app.reloads, ['reload']);
+  const apply = app.node('ab-go').onclick();
+  app.deliverHtml(next);
+  await apply;
+  assert.equal(app.reloads[0].searchParams.get('room'), 'preserve');
+  assert.equal(app.reloads[0].hash, '#invite');
   pending = app.check();
   app.respond({web:{...release.web, version:Number(next) + 1}});
   await pending;
@@ -163,7 +169,9 @@ test('Electron can refresh the web interface and separately use its native updat
   assert.equal(checked, 1);
   assert.equal(app.node('ab-desk').textContent, '1.6.4');
   assert.equal(app.node('ab-native-last').textContent, manifest.app.version);
-  app.node('uget').onclick();
+  const apply = app.node('uget').onclick();
+  app.deliverHtml(Number(installed) + 1);
+  await apply;
   assert.equal(app.reloads[0].searchParams.get('room'), 'preserve');
   assert.match(app.reloads[0].searchParams.get('t'), /^\d+$/);
   assert.equal(app.reloads[0].hash, '#invite');
@@ -179,7 +187,7 @@ test('Electron can refresh the web interface and separately use its native updat
   event({version:manifest.app.version, state:'failed'});
   assert.equal(app.node('ab-native-go').disabled, false);
   app.node('ulater').onclick();
-  assert.equal(app.node('uver').textContent, 'Интерфейс v' + (Number(installed) + 1));
+  assert.equal(app.node('uver').textContent, 'Fedophone');
 });
 
 test('an older Windows bridge gets the installer link only for a newer installer manifest', async () => {
@@ -190,4 +198,27 @@ test('an older Windows bridge gets the installer link only for a newer installer
   assert.equal(app.node('uver').textContent, 'Fedophone ' + manifest.version);
   app.node('uget').onclick();
   assert.deepEqual(app.opens, [[manifest.url, '_blank', 'noopener']]);
+});
+
+test('a newer manifest with old or altered HTML leaves the user in the current app', async () => {
+  const app = setup({installed:true});
+  const next = Number(installed) + 1;
+  const html = `<html><small id="ab-site">v${next}</small></html>`;
+  const hash = createHash('sha256').update(html).digest('hex');
+  const pending = app.check();
+  app.respond({web:{version:next,html_sha256:hash,details:false,notes:['hidden']}});
+  await pending;
+  assert.deepEqual(app.node('unotes').children, []);
+  for (const [version,body] of [[installed,undefined],[next,html.replace('</html>','bad</html>')]]) {
+    const apply = app.node('uget').onclick();
+    app.deliverHtml(version,body);
+    await apply;
+    assert.equal(app.reloads.length,0);
+    assert.equal(app.node('ab-ut').textContent,'updateUnavailable');
+    assert.equal(app.node('uget').disabled,false);
+  }
+  const apply = app.node('uget').onclick();
+  app.deliverHtml(next,html);
+  await apply;
+  assert.equal(app.reloads.length,1);
 });

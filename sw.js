@@ -1,5 +1,5 @@
 /* Fedophone service worker. Navigation stays network-first, with a per-page offline copy. */
-const C = 'fedophone-v103-net1';
+const C = 'fedophone-v104-net1';
 const FC = 'fedophone-fonts-v1';
 const home = new URL('./', self.registration.scope).href;
 const manifestPath = new URL('version.json', home).pathname;
