@@ -25,17 +25,19 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "105",
+    "version": "106",
     "notes": [
-      "У каналов новая панель с материалами и одним переключателем звука.",
-      "Закрытие чата разворачивает звонок. Карандаш расположен в левом верхнем углу демонстрации."
+      "Доставка сообщений и переподключение в группах.",
+      "Групповые звонки через запасной маршрут. На телефоне панель звонка можно свернуть, чтобы ответить в чат.",
+      "Тему можно выбрать в настройках."
     ],
     "notes_en": [
-      "Channel details have a new layout, a materials strip, and one sound toggle.",
-      "Closing chat expands the call. Drawing tools open from the upper-left of the shared screen."
+      "Group message delivery and reconnect recovery.",
+      "Group calling through the fallback route. Collapse the call panel to reply in the mobile chat.",
+      "Choose your theme in settings."
     ],
-    "html_sha256": "6c6c5a3f256a58815ee0051431b9603382d5687d9bcc09aae6de56e14a8868ae",
+    "html_sha256": "d452d2c43cee2db1f12985fdea2ea9ebee6d2ca9c61f877a836dbfc0953c2b6a",
     "details": true,
-    "date": "2026-12-12"
+    "date": "2026-12-13"
   }
 }
