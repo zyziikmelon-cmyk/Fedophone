@@ -25,19 +25,19 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "106",
+    "version": "107",
     "notes": [
-      "Доставка сообщений и переподключение в группах.",
-      "Групповые звонки через запасной маршрут. На телефоне панель звонка можно свернуть, чтобы ответить в чат.",
-      "Тему можно выбрать в настройках."
+      "Локальный список чатов и история принадлежат текущему аккаунту.",
+      "Музыка синхронизируется в звонке, сердечко возвращается на место, а очередь доступна с клавиатуры.",
+      "Длинные названия каналов переносятся в шапке переписки."
     ],
     "notes_en": [
-      "Group message delivery and reconnect recovery.",
-      "Group calling through the fallback route. Collapse the call panel to reply in the mobile chat.",
-      "Choose your theme in settings."
+      "The local chat list and history are kept separately for each account.",
+      "Call music stays in sync, the favorite button resets after clicking, and the queue is keyboard accessible.",
+      "Long channel titles wrap in the chat header."
     ],
-    "html_sha256": "d452d2c43cee2db1f12985fdea2ea9ebee6d2ca9c61f877a836dbfc0953c2b6a",
+    "html_sha256": "48cccfc426b240cb27c46e3d85b8dfb1bcb246e9df9beaa41126941a040a1396",
     "details": true,
-    "date": "2026-12-13"
+    "date": "2026-12-14"
   }
 }
