@@ -13,6 +13,8 @@ function section(start, end) {
 }
 
 const clientCode = [
+  section('const chatStoragePrefix = ', ';')+';',
+  section('function roomStorageKey(', 'function loadChatRooms('),
   section('let hr=null,gr=', 'const Lr='),
   section('async function Cr(', 'const Rr=Ki.map('),
   section('function Fc(', 'Ni.every(2e3,(()=>{if(!vr||Yr'),
@@ -116,7 +118,8 @@ function client(relay, name, localStorage = storage(), sessionStorage = storage(
     sc: noop, _r: {history: noop}, dm: noop, S: () => 0,
     kl: [], xl: new Set(), Hd: noop, me: [], ye: [], im: {on: false}, Yl: noop,
     Gl: noop, bu: noop, fe: () => false, Kd: null, Eu: 0, Xd: () => new Set(), Gd: () => '',
-    Jl: noop, od: noop, cs: {open: false, send: noop}, fedoRoomRoute: () => true,
+    Jl: noop, od: noop, restoreChatDraft: noop, chatScope: 'guest',
+    cs: {open: false, send: noop}, fedoRoomRoute: () => true,
     Va: false, Ya: null, Ga: null, za: 0, ft: false, lt: null, ct: null, ts: false, ht: false, gt: false,
     Pa: {}, Ra: null, ss: 0, Wa: 0, Oc: {}, qs: {}, Cs: 0, Dn: false,
     Uc: noop, Ii: noop, Kc: () => updates.push('ring'), Zc: noop, zl: noop, Bc: noop, Nc: noop,
@@ -181,7 +184,7 @@ test('two guests exchange deduplicated chat and keep history scoped across room 
   await relay.drain();
   assert.deepEqual(alice.texts(), ['first message']);
   assert.deepEqual(bob.texts(), ['first message']);
-  assert.equal(JSON.parse(bob.localStorage.getItem('fp-hist-roomqa1'))[0].t, 'first message');
+  assert.equal(JSON.parse(bob.run('localStorage.getItem(roomStorageKey("hist", "roomqa1"))'))[0].t, 'first message');
 
   bob.run('Ec("roomqa2")');
   await bob.publish();
@@ -239,14 +242,17 @@ test('remote hangup during video permission releases late media and suppresses l
 
   const lateMic = track();
   const lateCamera = track();
+  const acceptsBeforeLatePermission = relay.sends.filter(type => type === 'accept').length;
+  assert.equal(acceptsBeforeLatePermission, 1);
   permission.resolve({getAudioTracks: () => [lateMic], getVideoTracks: () => [lateCamera]});
   await answering;
   await callee.publish();
   await relay.drain();
   assert.deepEqual({
     mic: lateMic.readyState, camera: lateCamera.readyState,
-    liveTracks: callee.run('!!ct || !!lt'), accepted: relay.sends.includes('accept')
-  }, {mic: 'ended', camera: 'ended', liveTracks: false, accepted: false});
+    liveTracks: callee.run('!!ct || !!lt'),
+    accepts: relay.sends.filter(type => type === 'accept').length
+  }, {mic: 'ended', camera: 'ended', liveTracks: false, accepts: acceptsBeforeLatePermission});
 });
 
 test('a cancelled audio-only answer cannot replace the microphone of a later call', async () => {
@@ -278,7 +284,7 @@ test('a cancelled audio-only answer cannot replace the microphone of a later cal
   assert.equal(lateMic.readyState, 'ended');
   assert.equal(currentMic.readyState, 'live');
   assert.equal(callee.run('ct'), currentMic);
-  assert.equal(relay.sends.filter(type => type === 'accept').length, 1);
+  assert.equal(relay.sends.filter(type => type === 'accept').length, 2);
 });
 
 test('remote hangup stops a camera obtained after an in-call video upgrade', async () => {

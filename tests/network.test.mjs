@@ -111,13 +111,16 @@ test('offline chat saves locally and explains the loss of connection', () => {
   assert.match(notices[0] ?? '', /сохранено здесь/);
 });
 
-test('call refuses a missing route and exits if it drops while opening media', async () => {
+test('call starts ringing while permission is pending and exits if the route drops', async () => {
   let route = false, media = 0, rings = 0, ended = 0, resume;
   let pauseMedia=false;
   const globals = {
     vr:true, Va:false, Ga:null, Ya:null, p:{startcam:false}, lt:null, X:x=>x, ie:()=>{},
     fedoRoomRoute:()=>route, Uc:()=>{}, St:()=>{media++;return pauseMedia?new Promise(resolve=>{resume=resolve}):Promise.resolve()},
-    Fc:()=>rings++, Ii:()=>{}, Zl:()=>{}, wc:()=>{}, zc:()=>{ended++; globals.Va=false; globals.Ga=null}
+    Fc:()=>rings++, Ii:()=>{}, Zl:()=>{}, wc:()=>{}, zc:notify=>{
+      assert.notEqual(notify,false);
+      ended++; globals.Va=false; globals.Ga=null;
+    }
   };
   const call = declare(slice(html, 'async function Vc(', 'async function Gc('), 'Vc', globals);
   await call(false);
@@ -125,10 +128,11 @@ test('call refuses a missing route and exits if it drops while opening media', a
   route=true;
   pauseMedia=true;
   const pending=call(false);
+  assert.equal(rings,1);
   route=false;
   resume();
   await pending;
-  assert.equal(rings,0);
+  assert.equal(rings,1);
   assert.equal(ended,1);
 });
 

@@ -25,18 +25,18 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "107",
+    "version": "109",
     "notes": [
-      "Локальный список чатов и история принадлежат текущему аккаунту.",
-      "Музыка синхронизируется в звонке, сердечко возвращается на место, а очередь доступна с клавиатуры.",
-      "Длинные названия каналов переносятся в шапке переписки."
+      "Звонок начинает соединяться, пока открыто разрешение на микрофон.",
+      "Завершение демонстрации сохраняет звонок. Звук компьютера включается отдельно.",
+      "Плитки группового звонка адаптируются к размеру окна."
     ],
     "notes_en": [
-      "The local chat list and history are kept separately for each account.",
-      "Call music stays in sync, the favorite button resets after clicking, and the queue is keyboard accessible.",
-      "Long channel titles wrap in the chat header."
+      "Call setup starts while microphone permission is pending.",
+      "Ending screen sharing keeps the call active. System audio is opt-in.",
+      "Group call tiles adapt to the window size."
     ],
-    "html_sha256": "48cccfc426b240cb27c46e3d85b8dfb1bcb246e9df9beaa41126941a040a1396",
+    "html_sha256": "cd2fc1532ea62cfbfa16c7e1ad99d16c4c91f4993a9651b108ed191b6aa57a75",
     "details": true,
     "date": "2026-12-14"
   }

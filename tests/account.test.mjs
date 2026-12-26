@@ -12,7 +12,7 @@ function client(overrides={}){
  const p={nick:'Local',uid:'device-A',avc:'#123456',deco:'none',nst:'none',badge:'none',bio:'',banner:'color',acct:{name:'same-display',uid:'account-A',token:'synthetic-A'},...overrides};
  const storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,String(v))};
  const context=vm.createContext({p,structuredClone,Date,JSON,Set,Object,console,
-  window:{},guestChoice:0,fa:null,Rd:'',me:['none','neon','stars','rainbow','nyice','nyballs'].map(id=>[id,id]),ye:['none','black','nypine'].map(id=>[id,id]),c:[{k:'ny27'}],fe:()=>true,
+  window:{},chatBootToken:Promise.resolve(),findChatToken:async()=>{},selectChatAccount:async()=>true,bindChatUid:()=>{},chatStoragePrefix:"fp-chat:",guestChoice:0,fa:null,Rd:'',me:['none','neon','stars','rainbow','nyice','nyballs'].map(id=>[id,id]),ye:['none','black','nypine'].map(id=>[id,id]),c:[{k:'ny27'}],fe:()=>true,
   q:{},P:(field,id)=>['stars','rainbow','ny27'].includes(id),R:()=>300,j:()=>false,Ma:()=>false,b:()=>true,
   qa:key=>(p.owned||[]).includes(key),confirm:()=>{throw Error('unexpected purchase')},ga(){},
   by:(path,data,token,method)=>{const request={path,data,token,method,...defer()};requests.push(request);return request.promise},
@@ -45,50 +45,50 @@ test('delayed /me restores the server frame but preserves a newer local bio edit
  await c.tick();assert.equal(c.requests[1].data.profile.deco,'neon');assert.equal(c.requests[1].data.profile.bio,c.p.bio);
 });
 test('a late /me cannot mutate a newly selected account or clear its token',async()=>{
- const c=client();const old=c.context.Uy();c.context.Ty({name:'same-display',uid:'account-B',token:'synthetic-B',profile:{deco:'neon'}},false);
+ const c=client();const old=c.context.Uy();await c.context.Ty({name:'same-display',uid:'account-B',token:'synthetic-B',profile:{deco:'neon'}},false);
  c.requests[0].resolve({error:'auth'});await old;
  assert.equal(c.p.acct.token,'synthetic-B');assert.equal(c.p.deco,'neon');
 });
 test('changing a frame schedules an authenticated save without requiring a call',async()=>{
- const c=client();c.context.Ty({...c.p.acct,profile:{deco:'none'}},false);c.p.deco='neon';c.context.g();
+ const c=client();await c.context.Ty({...c.p.acct,profile:{deco:'none'}},false);c.p.deco='neon';c.context.g();
  await c.tick();assert.equal(c.requests[0].path,'/profile');assert.equal(c.requests[0].method,'PUT');assert.equal(c.requests[0].data.profile.deco,'neon');
 });
 test('profile writes are serialized and a later selection is sent after the first response',async()=>{
- const c=client();c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.tick();
+ const c=client();await c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.tick();
  c.p.bio='Second edit';c.context.g();assert.equal(c.requests.length,1);
  c.requests[0].resolve({ok:true});await turn();await c.tick();
  assert.equal(c.requests[1].data.profile.bio,'Second edit');
 });
 test('/me does not race a queued profile write',async()=>{
- const c=client();c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.context.Uy();
+ const c=client();await c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.context.Uy();
  assert.equal(c.requests.length,0);await c.tick();assert.equal(c.requests[0].path,'/profile');
 });
 test('a failed save remains pending and is retried on the next local save',async()=>{
- const c=client();c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.tick();
+ const c=client();await c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.tick();
  c.requests[0].resolve({error:'net'});await turn();assert.equal(c.run('Fy'),true);
  c.context.g();await c.tick();assert.equal(c.requests[1].data.profile.deco,'neon');
 });
 test('old profile-save auth errors cannot invalidate another account',async()=>{
- const c=client();c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.tick();
- c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
+ const c=client();await c.context.Ty(c.p.acct,false);c.p.deco='neon';c.context.g();await c.tick();
+ await c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
  c.requests[0].resolve({error:'auth'});await turn();assert.equal(c.p.acct.token,'synthetic-B');
 });
 test('account identity never replaces the local sender identity',async()=>{
  const c=client();const request=c.context.Uy();c.requests[0].resolve({ok:true,uid:'account-A',profile:{deco:'neon'}});await request;
  assert.equal(c.p.uid,'device-A');assert.equal(c.p.acct.uid,'account-A');
 });
-test('identical display names with different server IDs retain separate inventories',()=>{
+test('identical display names with different server IDs retain separate inventories',async()=>{
  const c=client({owned:['deco:nyice'],adv:{y:2026,a:{'same-display':[9]}}});
- c.context.Ty({name:'same-display',uid:'account-B',token:'synthetic-B',profile:{deco:'nyice'}},false);
+ await c.context.Ty({name:'same-display',uid:'account-B',token:'synthetic-B',profile:{deco:'nyice'}},false);
  assert.equal(c.p.deco,'none');assert.equal(c.p.owned,undefined);
- c.context.Ty({name:'same-display',uid:'account-A',token:'synthetic-A',profile:{deco:'nyice'}},false);
+ await c.context.Ty({name:'same-display',uid:'account-A',token:'synthetic-A',profile:{deco:'nyice'}},false);
  assert.equal(c.p.deco,'nyice');assert.deepEqual(c.p.owned,['deco:nyice']);assert.equal(c.p.adv.a['same-display'][0],9);
 });
-test('logout-style clearing retains earned rewards in the account cache',()=>{
+test('logout-style clearing retains earned rewards in the account cache',async()=>{
  const c=client({owned:['deco:nyice'],adv:{y:2026,a:{'same-display':[9]}}});
  c.context.cancelProfileSync();c.context.stashAccount();c.context.clearAccountState();delete c.p.acct;
  assert.equal(c.p.owned,undefined);
- c.context.Ty({name:'same-display',uid:'account-A',token:'new-synthetic',profile:{deco:'nyice'}},false);
+ await c.context.Ty({name:'same-display',uid:'account-A',token:'new-synthetic',profile:{deco:'nyice'}},false);
  assert.equal(c.p.deco,'nyice');assert.equal(c.p.adv.a['same-display'][0],9);
 });
 test('PLUS and a free-item classification do not unlock calendar name styles or frames',()=>{
@@ -113,7 +113,7 @@ test('opening a new calendar season archives earlier claims',()=>{
 });
 test('late wallet response cannot grant rewards to a switched account',async()=>{
  const c=client();c.context.ma=()=>{throw Error('old wallet applied')};
- const request=c.context.ha('/w',{});c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
+ const request=c.context.ha('/w',{});await c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
  c.requests[0].resolve({ok:true,w:{o:['deco:nyice']}});assert.equal((await request).error,'session');
  assert.equal(c.p.owned,undefined);
 });
@@ -124,7 +124,7 @@ test('wallet requests use explicit account UID while preserving device UID',asyn
 test('desktop backup fills missing history without overwriting local history or account settings',async()=>{
  const c=client();c.storage.setItem('fedophone-settings','current-settings');c.storage.setItem('fp-hist-room','current-history');
  c.context.window.fedoDesktop={stateGet:async()=>({t:100,kv:{'fedophone-settings':'old-settings','fp-hist-room':'old-history','fp-hist-missing':'archived-history'}})};
- await c.context.restoreNativeState();assert.equal(c.storage.getItem('fedophone-settings'),'current-settings');assert.equal(c.storage.getItem('fp-hist-room'),'current-history');assert.equal(c.storage.getItem('fp-hist-missing'),'archived-history');assert.equal(c.context.reloads,0);
+ await c.context.restoreNativeState();assert.equal(c.storage.getItem('fedophone-settings'),'current-settings');assert.equal(c.storage.getItem('fp-hist-room'),'current-history');assert.equal(c.storage.getItem('fp-hist-missing'),'archived-history');assert.equal(c.context.reloads,1);
 });
 test('delayed native restore cannot overwrite a concurrent login',async()=>{
  const c=client();const response=defer();c.context.window.fedoDesktop={stateGet:()=>response.promise};
@@ -142,7 +142,7 @@ test('wallet refresh retains already earned calendar cosmetics if a response omi
 });
 test('a late desktop vault cannot replace a newer login',async()=>{
  const c=client({acct:null});const response=defer();c.context.window.fedoDesktop={vaultGet:()=>response.promise};
- const restoring=c.context.vy();c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
+ const restoring=c.context.vy();await c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
  response.resolve({acct:{name:'older',token:'synthetic-old'},uid:'older-device'});
  assert.equal(await restoring,false);assert.equal(c.p.acct.uid,'account-B');assert.equal(c.p.uid,'device-A');
 });
@@ -198,7 +198,7 @@ test('calendar claim is recorded only on success and repeated clicks share one p
 test('failed claims and responses after an account switch do not create earned-day records',async()=>{
  const c=calendar([2026,11,1,12]);let result=defer();c.context.ya=()=>result.promise;
  c.click(1);result.resolve({error:'net'});await turn();assert.equal(c.p.adv.a['same-display'].length,0);
- result=defer();c.click(1);c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
+ result=defer();c.click(1);await c.context.Ty({name:'other',uid:'account-B',token:'synthetic-B'},false);
  result.resolve({ok:true,got:['nst','nypine']});await turn();assert.equal(c.p.adv,undefined);
 });
 
