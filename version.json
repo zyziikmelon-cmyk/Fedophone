@@ -25,16 +25,16 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "111",
+    "version": "112",
     "notes": [
-      "При восстановлении звонка повторное соединение запускает нужная сторона. Сохраняются доступные TCP/TLS-ретрансляторы.",
-      "На маленьких экранах плитки участников больше не перекрывают поле ссылки при совместном просмотре."
+      "В звонке один на один звук демонстрации передаётся отдельно от микрофона. Его можно выключить у получателя.",
+      "Кнопка полного экрана видна и в звонке без камеры."
     ],
     "notes_en": [
-      "Call recovery restarts ICE on the correct peer and keeps the available TCP/TLS relays.",
-      "Participant tiles no longer cover the shared-viewing link field on small screens."
+      "In a one-to-one call, screen-share audio has its own track and can be muted by the viewer.",
+      "The fullscreen button is visible in audio-only calls."
     ],
-    "html_sha256": "8fab41d138420452a4d4e120085bbfe32e12e09e37b6f1bff5273ba09ad0803c",
+    "html_sha256": "d1819d9f90ce2f18665d8e8637568f25729c17297361cfe66fca810a79d5177f",
     "details": true,
     "date": "2026-12-14"
   }
