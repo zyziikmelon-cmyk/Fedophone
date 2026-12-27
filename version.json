@@ -25,16 +25,16 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "112",
+    "version": "113",
     "notes": [
-      "В звонке один на один звук демонстрации передаётся отдельно от микрофона. Его можно выключить у получателя.",
-      "Кнопка полного экрана видна и в звонке без камеры."
+      "Демонстрация остаётся в звонке при переключении вкладок. Плавающее окно открывается только по кнопке.",
+      "Показ экрана продолжает передавать кадры в фоне с меньшей нагрузкой на сеть."
     ],
     "notes_en": [
-      "In a one-to-one call, screen-share audio has its own track and can be muted by the viewer.",
-      "The fullscreen button is visible in audio-only calls."
+      "Switching tabs keeps the share in the call. The floating window opens only from its button.",
+      "Screen sharing keeps sending frames in the background with reduced network load."
     ],
-    "html_sha256": "d1819d9f90ce2f18665d8e8637568f25729c17297361cfe66fca810a79d5177f",
+    "html_sha256": "3f79907d4891ef5ce234c1c05d420c5b4b0aa71714e544e957d8acaa0fca535b",
     "details": true,
     "date": "2026-12-14"
   }
