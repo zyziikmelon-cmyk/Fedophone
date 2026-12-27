@@ -277,6 +277,33 @@ test('TURN worker requests share an in-flight fetch and ignore a switched accoun
   assert.equal(servers().length,0);
 });
 
+test('TCP recovery keeps all configured relays and the elected peer starts ICE', () => {
+  const iceServers=[
+    {urls:['stun:stun.example:3478']},
+    {urls:['turn:relay.example:3478?transport=udp','turn:relay.example:443?transport=tcp'],username:'a',credential:'b'},
+    {urls:'turns:turn.cloudflare.com:443?transport=tcp',username:'c',credential:'d'}
+  ];
+  const events=[];
+  const globals={
+    Wi:()=>({iceServers}),Ms:false,Sr:'b',Wr:'a',as:0,Oc:{},
+    Yr:{_ok:true,getConfiguration:()=>({}),setConfiguration:config=>events.push(config)},
+    dc:()=>events.push('restart'),Us:packet=>events.push(packet.type),
+  };
+  const [recover,setMode]=declare(slice(html,'function $s(){','function As('),'[Es, mode=>{Cs=mode}]',globals);
+  setMode(1);
+  recover();
+  assert.equal(events[0].iceTransportPolicy,'relay');
+  assert.deepEqual(JSON.parse(JSON.stringify(events[0].iceServers.map(server=>server.urls))),[
+    ['turn:relay.example:443?transport=tcp'],['turns:turn.cloudflare.com:443?transport=tcp']
+  ]);
+  assert.equal(events[1],'restart');
+  globals.Sr='0';
+  setMode(0);
+  recover();
+  assert.equal(events[2].iceTransportPolicy,'all');
+  assert.equal(events[3],'qfix');
+});
+
 test('ntfy history drops a stalled download and stale data from the prior room', async () => {
   const received=[];
   let timer,fetch;

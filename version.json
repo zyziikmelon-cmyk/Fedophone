@@ -25,18 +25,14 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "109",
+    "version": "110",
     "notes": [
-      "Звонок начинает соединяться, пока открыто разрешение на микрофон.",
-      "Завершение демонстрации сохраняет звонок. Звук компьютера включается отдельно.",
-      "Плитки группового звонка адаптируются к размеру окна."
+      "При восстановлении звонка повторное соединение запускает нужная сторона. Сохраняются доступные TCP/TLS-ретрансляторы."
     ],
     "notes_en": [
-      "Call setup starts while microphone permission is pending.",
-      "Ending screen sharing keeps the call active. System audio is opt-in.",
-      "Group call tiles adapt to the window size."
+      "Call recovery restarts ICE on the correct peer and keeps the available TCP/TLS relays."
     ],
-    "html_sha256": "cd2fc1532ea62cfbfa16c7e1ad99d16c4c91f4993a9651b108ed191b6aa57a75",
+    "html_sha256": "76053e9a4773b5917976136900f823b407abd90eb92e13db4c5bf99cc4f45b3d",
     "details": true,
     "date": "2026-12-14"
   }
