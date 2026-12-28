@@ -659,7 +659,7 @@ body.noanim .av[data-deco]::after { --frame-still: var(--frame-still-art); }
       <button class="ib" id="tchat" aria-controls="chat" aria-expanded="true" title="Чат (Ctrl+/)"><svg><use href="#i-chat"/></svg></button></header>
     <div class="stage" id="stage">
       <div class="tile" id="tme"><video id="lv" autoplay playsinline muted></video><div class="av big" id="meav">?</div><div class="name"><svg class="mut" style="display:none"><use href="#i-micoff"/></svg><span id="mename">Ты</span></div></div>
-      <div class="tile contain nocam" id="tthem" style="display:none"><video id="rv" autoplay playsinline muted></video><audio id="ra" autoplay></audio><audio id="rda" autoplay></audio><button type="button" class="btn ghost" id="display-audio-mute" hidden aria-pressed="false"></button><div id="rcev" hidden></div><div id="rcwrap"><button type="button" id="rcbtn" hidden>🖱 <span>Управлять мышью</span></button><button type="button" id="rcgame" hidden>🎮 <span>Играть за друга</span></button></div><button class="btn" id="tap" style="display:none;position:absolute;z-index:3">▶ Нажми, чтобы включить звук и видео</button><div class="av big" id="themav">?</div><div class="name"><svg class="mut" style="display:none"><use href="#i-micoff"/></svg><span id="themname">Друг</span></div><button class="ib fs" id="fs" title="Во весь экран"><svg><use href="#i-full"/></svg></button><div id="fsbar"><button type="button" data-f="mic" title="Микрофон"><svg><use href="#i-mic"/></svg></button><button type="button" data-f="deaf" title="Звук"><svg><use href="#i-head"/></svg></button><i></i><button type="button" data-f="ink" class="lbl">✏️ <span>Рисовать</span></button><button type="button" data-f="rc" class="lbl">🖱 <span>Мышь</span></button><button type="button" data-f="game" class="lbl">🎮 <span>Играть</span></button><i></i><button type="button" data-f="exit" title="Выйти из полноэкранного режима · Esc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div></div>
+      <div class="tile contain nocam" id="tthem" style="display:none"><video id="rv" autoplay playsinline muted></video><audio id="ra" autoplay></audio><audio id="rda" autoplay></audio><div id="rcev" hidden></div><div id="rcwrap"><button type="button" id="rcbtn" hidden>🖱 <span>Управлять мышью</span></button><button type="button" id="rcgame" hidden>🎮 <span>Играть за друга</span></button></div><button class="btn" id="tap" style="display:none;position:absolute;z-index:3">▶ Нажми, чтобы включить звук и видео</button><div class="av big" id="themav">?</div><div class="name"><svg class="mut" style="display:none"><use href="#i-micoff"/></svg><span id="themname">Друг</span></div><button class="ib fs" id="fs" title="Во весь экран"><svg><use href="#i-full"/></svg></button><div id="fsbar"><button type="button" data-f="mic" title="Микрофон"><svg><use href="#i-mic"/></svg></button><button type="button" data-f="deaf" title="Звук"><svg><use href="#i-head"/></svg></button><i></i><button type="button" data-f="ink" class="lbl">✏️ <span>Рисовать</span></button><button type="button" data-f="rc" class="lbl">🖱 <span>Мышь</span></button><button type="button" data-f="game" class="lbl">🎮 <span>Играть</span></button><i></i><button type="button" data-f="exit" title="Выйти из полноэкранного режима · Esc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div></div>
       <div class="tile" id="twatch" style="display:none"><div class="wbar"><input id="wurl" placeholder="Ссылка: YouTube, TikTok, Twitch, Rutube, VK Видео…" autocomplete="off"><button type="button" id="wplay">▶</button><button type="button" id="wx" title="Закрыть">✕</button></div><div id="wplayer"></div><div class="name"><span id="wname">YouTube</span></div></div>
       <div id="inkbar" hidden></div>
       <div id="recbadge" hidden><i></i><span></span></div>
@@ -668,16 +668,30 @@ body.noanim .av[data-deco]::after { --frame-still: var(--frame-still-art); }
     <div class="bar">
       <button class="cb" id="bmic" data-tip="Микрофон · Ctrl+M"><svg><use href="#i-mic"/></svg></button>
       <button class="cb" id="bcam" data-tip="Камера · Ctrl+E"><svg><use href="#i-cam"/></svg></button>
-      <button class="cb" id="bscr" data-tip="Демонстрация экрана" aria-label="Демонстрация экрана"><svg><use href="#i-screen"/></svg></button><button type="button" class="cb" id="display-audio-off" hidden>Звук компьютера включён. Выключить</button>
-      <button type="button" class="cb" id="display-audio-config" aria-label="Демонстрация со звуком"><svg><use href="#i-head"/></svg></button><button type="button" id="pipbtn" class="cb" aria-label="Демонстрация в окне" hidden title="Экран друга в маленьком окне поверх всех — видно, даже когда Fedophone свёрнут"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg> <span>Поверх всех</span></button><button class="cb" id="bdeaf" data-tip="Выключить звук · Ctrl+D"><svg><use href="#i-head"/></svg></button>
+      <button class="cb" id="bscr" data-tip="Демонстрация экрана" aria-label="Демонстрация экрана"><svg><use href="#i-screen"/></svg></button>
+      <button type="button" class="cb" id="display-audio-config" aria-label="Демонстрация со звуком"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 18H4V5h16v4M7 21h6m-3-3v3m5-7 3-2v8l-3-2h-2v-4h2zm5 0a3 3 0 0 1 0 4"/></svg></button><button type="button" id="pipbtn" class="cb" aria-label="Демонстрация в окне" hidden title="Экран друга в маленьком окне поверх всех — видно, даже когда Fedophone свёрнут"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg> <span>Поверх всех</span></button><button class="cb" id="bdeaf" data-tip="Выключить звук · Ctrl+D"><svg><use href="#i-head"/></svg></button>
       <button class="cb" id="bfun" data-tip="Приколы: реакции и звуки"><span class="emo">🎉</span></button>
       <button class="cb" id="bmus" data-tip="Музыка вместе"><span class="emo">🎵</span></button>
       <span class="div"></span>
-      <span class="morew"><button class="cb" id="bmore" data-tip="Ещё"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button><div id="more"><button class="cb" id="bwatch" data-tip="Смотреть вместе"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="cb" id="bwl" data-tip="Что посмотреть · рулетка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></button><button class="cb" id="bclip" data-tip="Клип: последние 30 секунд · Alt+C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg></button><button class="cb" id="brec" data-tip="Записать в файл"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></svg></button><button class="cb" id="bfid" data-tip="Fidorium вместе"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14l-1.6 11H6.6z"/><path d="M8 9a2 2 0 1 1 3-2 2 2 0 1 1 3 0 2 2 0 1 1 3 2"/></svg></button><button class="cb" id="bset" data-tip="Настройки"><svg><use href="#i-gear"/></svg></button></div></span>
+      <button type="button" class="cb" id="display-audio-more" hidden aria-expanded="false" aria-controls="display-audio-panel" aria-label="Звук демонстрации"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><span class="morew"><button class="cb" id="bmore" data-tip="Ещё"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button><div id="more"><button class="cb" id="bwatch" data-tip="Смотреть вместе"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="cb" id="bwl" data-tip="Что посмотреть · рулетка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></button><button class="cb" id="bclip" data-tip="Клип: последние 30 секунд · Alt+C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg></button><button class="cb" id="brec" data-tip="Записать в файл"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></svg></button><button class="cb" id="bfid" data-tip="Fidorium вместе"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14l-1.6 11H6.6z"/><path d="M8 9a2 2 0 1 1 3-2 2 2 0 1 1 3 0 2 2 0 1 1 3 2"/></svg></button><button class="cb" id="bset" data-tip="Настройки"><svg><use href="#i-gear"/></svg></button></div></span>
       <button class="cb end" id="bend" data-tip="Завершить звонок"><svg><use href="#i-end"/></svg></button>
     </div>
     <div id="fx"></div>
     <div id="fun"><div class="fh">Реакции</div><div id="freact"></div><div class="fh">Звуки <small>— слышите оба</small></div><div id="fsfx"></div></div>
+  <section id="display-audio-panel" hidden aria-labelledby="share-sound-heading">
+    <h3 id="share-sound-heading"></h3>
+    <div id="share-sound-outgoing" hidden>
+      <p id="share-sound-status" role="status"></p>
+      <button type="button" class="btn ghost" id="share-sound-source"></button>
+      <button type="button" class="btn ghost" id="display-audio-off" hidden>Звук компьютера включён. Выключить</button>
+    </div>
+    <div id="share-sound-incoming" hidden>
+      <label id="share-sound-receiver-label" for="share-sound-volume"></label>
+      <input id="share-sound-volume" type="range" min="0" max="100" step="1" value="100">
+      <button type="button" class="btn ghost" id="display-audio-mute" hidden aria-pressed="false"></button>
+    </div>
+    <p id="share-sound-help"></p>
+  </section>
   </main>
   <aside class="chat" id="chat">
     <header>
@@ -879,7 +893,7 @@ body.noanim .av[data-deco]::after { --frame-still: var(--frame-still-art); }
           <div class="opt"><div id="about-version-label">Версия</div><b>1</b></div>
           <div class="opt"><div id="about-build-label">Сборка</div><b>003</b></div>
           <details class="about-technical"><summary id="about-technical-label">Технические сведения</summary>
-          <div class="opt"><div>Версия интерфейса</div><b id="ab-site">v113</b></div>
+          <div class="opt"><div>Версия интерфейса</div><b id="ab-site">v114</b></div>
         <div class="opt"><div>Последняя версия интерфейса</div><b id="ab-last">—</b></div>
         <div class="opt desk-only"><div>Установленная версия Windows</div><b id="ab-desk">—</b></div>
         <div class="opt desk-only"><div>Последняя сборка Windows</div><b id="ab-native-last">—</b></div>
@@ -2001,7 +2015,7 @@ function syncDisplayAudioSender(){
   if(pendingDisplayTracks.has(sender)?pendingDisplayTracks.get(sender)===track:sender.track===track)return;
   pendingDisplayTracks.set(sender,track);
   sender.replaceTrack(track).then(()=>{
-    if(track&&sender===displayAudioTransceiver(Yr)?.sender)fs();
+    if(track&&sender===displayAudioTransceiver(Yr)?.sender){fs();window.refreshDisplaySoundMenu?.();}
   }).catch(()=>{
     if(track&&track===displayAudioTrack(dt)&&sender===displayAudioTransceiver(Yr)?.sender){
       track.stop();renderDisplayAudio();nl();ie(displayCopy()[4]);
@@ -2012,6 +2026,7 @@ function syncDisplayAudioSender(){
 }
 let remoteDisplayAudioMuted=false;
 function renderRemoteDisplayAudio(){
+  window.refreshDisplaySoundMenu?.();
   const player=e("rda"),button=e("display-audio-mute");
   if(!player||!button)return;
   const available=!!(Va&&Ba.scr&&Ba.displayAudio&&displayAudioTrack(player.srcObject));
@@ -2019,6 +2034,7 @@ function renderRemoteDisplayAudio(){
   button.hidden=!available;
   button.setAttribute("aria-pressed",String(remoteDisplayAudioMuted));
   button.textContent=remoteDisplayAudioMuted?words[6]:words[5];
+  player.volume=Number(e("share-sound-volume").value)/100;
   player.muted=!available||remoteDisplayAudioMuted||pt;
   if(!player.muted&&player.paused){Ut();player.play().catch(()=>{});}
 }
@@ -2032,6 +2048,7 @@ window.applyDisplayAudioState=state=>{
 };
 function renderDisplayAudio(){
   window.refreshShareMini?.();
+  window.refreshDisplaySoundMenu?.();
   for(const [id,stream] of [["display-audio-off",dt],["group-display-audio-off",am?.scr]]){
     const button=e(id);
     button.textContent=displayCopy()[2];
@@ -2046,8 +2063,9 @@ function stopDisplayAudio(stream){
   }
   Ft();renderDisplayAudio();
 }
-async function yd(){
-  if(dt||displayRequest){Md();return}
+async function yd(replaceCurrent=false){
+  if((dt&&replaceCurrent!==true)||displayRequest){Md();return;}
+  const previous=dt;
   if(!Va)return;
   const request=displayRequest={call:za};
   try{
@@ -2057,11 +2075,16 @@ async function yd(){
       stream.getTracks().forEach(track=>track.stop());
       return;
     }
+    if(previous){
+      for(const track of previous.getTracks()){track.onended=null;track.stop();}
+      go(true);yn();
+    }
     dt=stream;
     video.onended=()=>{if(dt===stream)Md()};
-    for(const track of stream.getAudioTracks())track.addEventListener("ended",()=>{
-      if(dt===stream){Ft();renderDisplayAudio()}
-    },{once:true});
+    for(const track of stream.getAudioTracks()){
+      track.addEventListener("ended",()=>{if(dt===stream){Ft();renderDisplayAudio();}},{once:true});
+      for(const type of ["mute","unmute"])track.addEventListener(type,()=>{if(dt===stream)renderDisplayAudio();});
+    }
     Ft();
     renderDisplayAudio();
     if(displayAudioTrack(stream)&&(!displayAudioTransceiver(Yr)||Ba.shareAudioVersion!==1))ie(displayCopy()[12]);
@@ -5925,7 +5948,17 @@ body.callmode:not(.watching) #tthem.nocam:not(:fullscreen)>#fs {
 body.callmode:not(.watching) #tthem.nocam:not(:fullscreen)>.gvb {
   top:8px;right:58px;bottom:auto;opacity:1;min-width:44px;min-height:44px;
 }
-#display-audio-mute { position:absolute;z-index:10;top:56px;left:8px;bottom:auto;right:auto;width:auto;max-width:calc(100% - 16px);height:auto;min-height:44px;padding:6px 10px;opacity:1; }
+body.callmode main>.bar:has(#more.open){z-index:20}
+main:has(>#display-audio-panel:not([hidden]))>.bar{bottom:calc(14px + var(--share-sound-dock,0px))}
+#display-audio-panel{box-sizing:border-box;align-self:flex-end;width:min(100%,360px);margin:0 6px 4px;max-height:min(245px,32dvh);overflow:auto;overscroll-behavior:contain;background:var(--bg3);color:var(--text);border:1px solid var(--line);border-radius:13px;padding:9px 10px;z-index:6;flex:none}
+#display-audio-panel h3{margin:0 0 5px;font-size:.95rem}
+#display-audio-panel p{margin:3px 0 7px;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
+#share-sound-incoming:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+#share-sound-receiver-label{grid-column:1/-1;font-size:.85rem}
+#share-sound-volume{min-width:0;width:100%;margin:0}
+#display-audio-panel .btn{width:auto;height:auto;min-height:36px;font-size:.79rem;white-space:normal}
+#share-sound-help{color:var(--muted)}
+#display-audio-more[hidden],#display-audio-panel[hidden]{display:none!important}
 #display-audio-mute[hidden] { display:none; }
 </style><script>
 let remoteDisplayFullscreen=false;
@@ -5946,10 +5979,10 @@ e("display-audio-mute").onclick=()=>{
 };
 e("display-audio-dialog").querySelectorAll("[data-sound]").forEach(button=>button.onclick=()=>{
   e("display-audio-dialog").close();
-  if(!Va||dt||displayRequest)return;
+  if(!Va||displayRequest)return;
   e("display-audio-scope").value=button.dataset.sound;
   e("display-audio-next").checked=true;
-  void yd();
+  void yd(!!dt);
 });
 e("display-audio-config").onclick=()=>{
   const dialog=e("display-audio-dialog");
@@ -6091,6 +6124,58 @@ body.callmode #inkbar:not(.min){max-width:calc(100% - 16px);flex-wrap:wrap}
   });
   window.refreshShareMini=refresh;
   addEventListener("pagehide",close);
+  refresh();
+})();
+</script><script>
+(()=>{
+  const panel=e("display-audio-panel"),menu=e("display-audio-more");
+  const words=()=>p.lang==="ru"?{
+    title:"Звук демонстрации",source:"Выбрать источник звука",level:"Громкость чужого показа",
+    help:"Системный звук доступен, если браузер и Windows могут исключить звук самого звонка. Если дорожки нет, попробуй отдельную вкладку в Chrome или Edge.",
+    active:"Дорожка подключена",paused:"Источник временно без звука",off:"Звук не передаётся",
+    labels:{browser:"Вкладка",window:"Окно",monitor:"Весь экран"}
+  }:{
+    title:"Screen share audio",source:"Choose an audio source",level:"Shared audio volume",
+    help:"System audio is available when the browser and OS can exclude the call itself. If no track is available, try sharing a separate tab in Chrome or Edge.",
+    active:"Audio track connected",paused:"Source audio temporarily muted",off:"Audio is not being sent",
+    labels:{browser:"Tab",window:"Window",monitor:"Entire screen"}
+  };
+  function close(restoreFocus=false){
+    if(panel.hidden)return;
+    panel.hidden=true;menu.setAttribute("aria-expanded","false");
+    if(restoreFocus&&!menu.hidden)menu.focus();
+  }
+  function refresh(){
+    const text=words(),outgoing=!!(Va&&dt),incoming=!!(Va&&Ba.scr);
+    menu.hidden=!outgoing&&!incoming;
+    if(menu.hidden)close();
+    menu.ariaLabel=text.title;menu.title=text.title;
+    e("share-sound-heading").textContent=text.title;
+    e("share-sound-outgoing").hidden=!outgoing;
+    e("share-sound-incoming").hidden=!incoming;
+    e("share-sound-source").textContent=text.source;
+    e("share-sound-receiver-label").textContent=text.level;
+    e("share-sound-help").textContent=text.help;
+    const surface=dt?.getVideoTracks()[0]?.getSettings().displaySurface;
+    const track=displayAudioTrack(dt);
+    const sending=!!(track&&Ba.shareAudioVersion===1&&displayAudioTransceiver(Yr)?.sender.track===track);
+    const status=track?.muted?text.paused:sending?text.active:text.off;
+    e("share-sound-status").textContent=[text.labels[surface],status].filter(Boolean).join(" · ");
+    e("share-sound-volume").disabled=!Ba.displayAudio;
+  }
+  window.refreshDisplaySoundMenu=refresh;
+  menu.onclick=()=>{
+    if(!panel.hidden){close();return;}
+    panel.hidden=false;menu.setAttribute("aria-expanded","true");refresh();
+  };
+  e("share-sound-source").onclick=()=>e("display-audio-dialog").showModal();
+  e("share-sound-volume").oninput=renderRemoteDisplayAudio;
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&!e("display-audio-dialog").open)close(panel.contains(document.activeElement));
+  });
+  if(window.ResizeObserver)new ResizeObserver(()=>{
+    panel.parentElement.style.setProperty("--share-sound-dock",panel.offsetHeight+"px");
+  }).observe(panel);
   refresh();
 })();
 </script></body>
