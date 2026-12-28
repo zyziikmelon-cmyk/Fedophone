@@ -25,16 +25,14 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "114",
+    "version": "115",
     "notes": [
-      "В меню ⋮ активной демонстрации видны источник и состояние звука. Громкость чужого показа регулируется отдельно.",
-      "Источники можно менять через системный диалог без завершения звонка."
+      "Панель рисования занимает один ряд. Действия демонстрации собраны в меню ⋮ у экрана."
     ],
     "notes_en": [
-      "The active share's ⋮ menu shows its audio source and status. Viewers can adjust shared audio independently.",
-      "The system picker can switch capture sources while the call stays active."
+      "The drawing toolbar fits in one row. Screen sharing actions are in the ⋮ menu next to the video."
     ],
-    "html_sha256": "d4eda67cbeb6efcbb9fad46245615facb3b05ea312f5eeb0685a00dcfef62a45",
+    "html_sha256": "933ca6784bb38a6d61cf3225052fbe7515ab69daeb5b01c16461d9d30e143219",
     "details": true,
     "date": "2026-12-14"
   }
