@@ -25,14 +25,20 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "115",
+    "version": "116",
     "notes": [
-      "Панель рисования занимает один ряд. Действия демонстрации собраны в меню ⋮ у экрана."
+      "Звук демонстрации переключается отдельно от микрофона. Для рисунков собеседника нужно разрешение.",
+      "При перегрузке сети или кодировщика качество показа снижается и восстанавливается после стабилизации.",
+      "В портретном звонке плитку собеседника можно перетащить.",
+      "У чата единое меню вложений. В F-Music можно выбрать обложку и свернуть очередь."
     ],
     "notes_en": [
-      "The drawing toolbar fits in one row. Screen sharing actions are in the ⋮ menu next to the video."
+      "Screen share audio switches independently of the microphone. Remote drawing requires permission.",
+      "Screen sharing scales down under sustained network or encoder pressure and recovers when conditions improve.",
+      "Move the other participant's video in portrait calls.",
+      "Chat has one attachment menu. F-Music offers a cover view and a collapsible queue."
     ],
-    "html_sha256": "933ca6784bb38a6d61cf3225052fbe7515ab69daeb5b01c16461d9d30e143219",
+    "html_sha256": "de956e89d54336bb821a940734bc18b4f9bdf81249a5fa0df9541594b6e5050c",
     "details": true,
     "date": "2026-12-14"
   }

@@ -67,8 +67,8 @@ test('indexable home keeps search aliases in metadata with the Fedophone title',
   assert.equal(data['@type'], 'WebSite');
   assert.equal(data.url, canonical);
   assert.equal(data.name, 'Fedophone');
-  assert.deepEqual(data.alternateName, ['Федофон', 'Фидафон']);
-  assert.match(page, /<title>Fedophone<\/title>/);
+  assert.equal(data.alternateName, 'Федофон');
+  assert.match(page, /<title>Fedophone — чат, видеозвонки и демонстрация экрана<\/title>/);
   assert.match(page, /<meta property="og:title" content="Fedophone">/);
   assert(read('sitemap.xml').toString().includes('<loc>' + canonical + '</loc>'));
   assert(read('robots.txt').toString().includes('Sitemap: ' + canonical + 'sitemap.xml'));

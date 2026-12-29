@@ -188,7 +188,7 @@ test('late image cannot restore palette after cover changes or disappears', () =
     document: {createElement: () => ({getContext: () => ({drawImage() {}, getImageData: () => ({
       data: new Uint8ClampedArray([255, 45, 100, 255])
     })}), toDataURL: () => 'data:image/png;base64,current'})}};
-  const palette = vm.runInNewContext(code('function yg(', 'function vg(') + '; yg', context);
+  const palette = vm.runInNewContext(code('function yg(', 'function bg(') + '; yg', context);
   palette('first');
   palette('second');
   images[1].onload();
