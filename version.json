@@ -25,20 +25,16 @@
     "sha256": "fc04d1b29b37c04b755cfe22cdb11bbe2a51f997a2b6a0d9ca335c9457128599"
   },
   "web": {
-    "version": "116",
+    "version": "118",
     "notes": [
-      "Звук демонстрации переключается отдельно от микрофона. Для рисунков собеседника нужно разрешение.",
-      "При перегрузке сети или кодировщика качество показа снижается и восстанавливается после стабилизации.",
-      "В портретном звонке плитку собеседника можно перетащить.",
-      "У чата единое меню вложений. В F-Music можно выбрать обложку и свернуть очередь."
+      "Компактнее чат и профиль. В настройках оформления можно включить стекло в чате.",
+      "Действия с сообщениями собраны в одном меню. В полноэкранном F-Music появилась перемотка."
     ],
     "notes_en": [
-      "Screen share audio switches independently of the microphone. Remote drawing requires permission.",
-      "Screen sharing scales down under sustained network or encoder pressure and recovers when conditions improve.",
-      "Move the other participant's video in portrait calls.",
-      "Chat has one attachment menu. F-Music offers a cover view and a collapsible queue."
+      "Refined chat and profile layout, with optional Liquid Glass for chat.",
+      "Message deletion actions now share one menu. Full-screen F-Music adds a seek bar."
     ],
-    "html_sha256": "429456fe7effc9b35dad9245b818cc32405c006a6403c87b3f1407b902e0c45a",
+    "html_sha256": "1d311906a19a69a63672195d219a387de5512b3edfc3bca59c5b3e6935d6b805",
     "details": true,
     "date": "2026-12-14"
   }
